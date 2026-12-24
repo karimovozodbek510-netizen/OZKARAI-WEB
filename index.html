@@ -5,135 +5,360 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OZKARAI — Your Personal AI Assistant</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:radial-gradient(circle at top,#172554,#050816 70%);
- color:white;font-family:Arial,sans-serif;min-height:100vh;
- display:flex;justify-content:center;padding:20px
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.app{
- width:100%;max-width:850px;min-height:95vh;
- background:#0b1530e8;border:1px solid #263b70;
- border-radius:24px;padding:22px;display:flex;flex-direction:column
+
+body {
+  background: radial-gradient(circle at top,#172554,#050816 70%);
+  color: white;
+  font-family: Arial,sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
 }
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;letter-spacing:2px}
-.logo span{color:#00d9ff}
-select{
- background:#111d3b;color:white;border:1px solid #31518d;
- padding:10px;border-radius:10px
+
+/* OZKARAI INTRO ANIMATION */
+#ozkarai-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #fafbfd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 1s ease;
 }
-main{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:35px}
-.orb{
- width:105px;height:105px;border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#b4faff,#00a6ff 40%,#3730a3 80%);
- box-shadow:0 0 30px #00a6ff,0 0 70px #4338ca;
- animation:float 3s infinite ease-in-out;margin-bottom:20px
+
+#ozkarai-intro video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-@keyframes float{50%{transform:translateY(-12px)}}
-h1{font-size:38px;letter-spacing:5px;text-shadow:0 0 20px #00bfff}
-.subtitle{color:#7dd3fc;font-size:11px;letter-spacing:4px;margin-top:8px}
-#status{color:#94a3b8;margin-top:15px}
-.chat{
- width:100%;max-width:650px;min-height:220px;max-height:420px;
- overflow-y:auto;margin-top:25px;padding:15px;
- background:#020819a8;border:1px solid #24365f;border-radius:15px
+
+#ozkarai-intro.hide {
+  opacity: 0;
+  pointer-events: none;
 }
-.message{max-width:85%;padding:12px 16px;border-radius:15px;margin-bottom:12px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
-.ai{background:#172b50;border:1px solid #284b80}
-.user{background:#075985;margin-left:auto;text-align:right}
-.input-area{width:100%;max-width:650px;display:flex;gap:10px;margin-top:15px}
-input{
- flex:1;min-width:0;padding:15px;border-radius:12px;
- border:1px solid #31518d;background:#0b1530;color:white;
- outline:none;font-size:15px
+
+/* MAIN APP */
+.app {
+  width: 100%;
+  max-width: 850px;
+  min-height: 95vh;
+  background: #0b1530e8;
+  border: 1px solid #263b70;
+  border-radius: 24px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
 }
-button{
- width:55px;border:0;border-radius:12px;
- background:linear-gradient(135deg,#0284c7,#4f46e5);
- color:white;font-size:23px;cursor:pointer
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-button:disabled{opacity:.5;cursor:wait}
-footer{text-align:center;color:#64748b;font-size:11px;letter-spacing:2px;margin-top:25px}
-@media(max-width:500px){.app{padding:15px}h1{font-size:30px}}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #00d9ff;
+}
+
+select {
+  background: #111d3b;
+  color: white;
+  border: 1px solid #31518d;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 35px;
+}
+
+.orb {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,#b4faff,#00a6ff 40%,#3730a3 80%);
+  box-shadow: 0 0 30px #00a6ff,0 0 70px #4338ca;
+  animation: float 3s infinite ease-in-out;
+  margin-bottom: 20px;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+h1 {
+  font-size: 38px;
+  letter-spacing: 5px;
+  text-shadow: 0 0 20px #00bfff;
+}
+
+.subtitle {
+  color: #7dd3fc;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 8px;
+}
+
+#status {
+  color: #94a3b8;
+  margin-top: 15px;
+}
+
+.chat {
+  width: 100%;
+  max-width: 650px;
+  min-height: 220px;
+  max-height: 420px;
+  overflow-y: auto;
+  margin-top: 25px;
+  padding: 15px;
+  background: #020819a8;
+  border: 1px solid #24365f;
+  border-radius: 15px;
+}
+
+.message {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ai {
+  background: #172b50;
+  border: 1px solid #284b80;
+}
+
+.user {
+  background: #075985;
+  margin-left: auto;
+  text-align: right;
+}
+
+.input-area {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #31518d;
+  background: #0b1530;
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+button {
+  width: 55px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#0284c7,#4f46e5);
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+@media(max-width:500px) {
+  .app {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}
 </style>
 </head>
+
 <body>
+
+<!-- OZKARAI LOGO ANIMATION -->
+<div id="ozkarai-intro">
+  <video id="ozkarai-video" autoplay muted playsinline preload="auto">
+    <source src="OZKARAI_logo_animatsiya_yakuniy.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- MAIN CHAT WEBSITE -->
 <div class="app">
+
 <header>
-<div class="logo">OZKAR<span>AI</span></div>
-<select id="language">
-<option value="uz">🇺🇿 O‘zbekcha</option>
-<option value="ru">🇷🇺 Русский</option>
-<option value="en">🇬🇧 English</option>
-</select>
+  <div class="logo">OZKAR<span>AI</span></div>
+
+  <select id="language">
+    <option value="uz">🇺🇿 O‘zbekcha</option>
+    <option value="ru">🇷🇺 Русский</option>
+    <option value="en">🇬🇧 English</option>
+  </select>
 </header>
 
 <main>
-<div class="orb"></div>
-<h1>OZKARAI</h1>
-<p class="subtitle">YOUR PERSONAL AI ASSISTANT</p>
-<p id="status">Men sizga yordam berishga tayyorman!</p>
 
-<div id="chat" class="chat">
-<div class="message ai">Salom! Men OZKARAI. Sizga qanday yordam bera olaman?</div>
-</div>
+  <div class="orb"></div>
 
-<div class="input-area">
-<input id="userInput" placeholder="Xabaringizni yozing..." autocomplete="off">
-<button id="sendButton">➤</button>
-</div>
+  <h1>OZKARAI</h1>
+
+  <p class="subtitle">YOUR PERSONAL AI ASSISTANT</p>
+
+  <p id="status">Men sizga yordam berishga tayyorman!</p>
+
+  <div id="chat" class="chat">
+    <div class="message ai">
+      Salom! Men OZKARAI. Sizga qanday yordam bera olaman?
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input
+      id="userInput"
+      placeholder="Xabaringizni yozing..."
+      autocomplete="off"
+    >
+
+    <button id="sendButton">➤</button>
+  </div>
+
 </main>
+
 <footer>POWERED BY OZKARAI © 2026</footer>
+
 </div>
 
 <script>
-const chat=document.getElementById("chat");
-const input=document.getElementById("userInput");
-const sendButton=document.getElementById("sendButton");
-const language=document.getElementById("language");
-const statusText=document.getElementById("status");
+// INTRO ANIMATION
+const intro = document.getElementById("ozkarai-intro");
+const introVideo = document.getElementById("ozkarai-video");
 
-function addMessage(text,type){
- const div=document.createElement("div");
- div.className="message "+type;
- div.textContent=text;
- chat.appendChild(div);
- chat.scrollTop=chat.scrollHeight;
+function closeIntro() {
+  if (!intro || intro.classList.contains("hide")) return;
+
+  intro.classList.add("hide");
+
+  setTimeout(() => {
+    intro.remove();
+  }, 1000);
 }
 
-async function sendMessage(){
- const message=input.value.trim();
- if(!message||sendButton.disabled)return;
+introVideo.addEventListener("ended", closeIntro);
+introVideo.addEventListener("error", closeIntro);
 
- addMessage(message,"user");
- input.value="";
- sendButton.disabled=true;
- statusText.textContent="OZKARAI javob tayyorlamoqda...";
+// CHAT SYSTEM
+const chat = document.getElementById("chat");
+const input = document.getElementById("userInput");
+const sendButton = document.getElementById("sendButton");
+const language = document.getElementById("language");
+const statusText = document.getElementById("status");
 
- try{
-  const response=await fetch("https://ozkarai.onrender.com/chat",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message,language:language.value})
-  });
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||"Server xatosi");
-  addMessage(data.answer,"ai");
-  statusText.textContent="OZKARAI tayyor!";
- }catch(error){
-  addMessage("Xatolik: "+error.message,"ai");
-  statusText.textContent="Ulanishda muammo yuz berdi.";
- }
- sendButton.disabled=false;
- input.focus();
+function addMessage(text, type) {
+  const div = document.createElement("div");
+
+  div.className = "message " + type;
+  div.textContent = text;
+
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
 }
 
-sendButton.addEventListener("click",sendMessage);
-input.addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
+async function sendMessage() {
+  const message = input.value.trim();
+
+  if (!message || sendButton.disabled) return;
+
+  addMessage(message, "user");
+
+  input.value = "";
+  sendButton.disabled = true;
+
+  statusText.textContent = "OZKARAI javob tayyorlamoqda...";
+
+  try {
+    const response = await fetch(
+      "https://ozkarai.onrender.com/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message,
+          language: language.value
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Server xatosi");
+    }
+
+    addMessage(data.answer, "ai");
+
+    statusText.textContent = "OZKARAI tayyor!";
+
+  } catch (error) {
+    addMessage("Xatolik: " + error.message, "ai");
+
+    statusText.textContent = "Ulanishda muammo yuz berdi.";
+  }
+
+  sendButton.disabled = false;
+  input.focus();
+}
+
+sendButton.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    sendMessage();
+  }
 });
 </script>
+
 </body>
 </html>
