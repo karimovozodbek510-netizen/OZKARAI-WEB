@@ -263,7 +263,9 @@ footer {
 </div>
 
 <script>
+
 // INTRO ANIMATION
+
 const intro = document.getElementById("ozkarai-intro");
 const introVideo = document.getElementById("ozkarai-video");
 
@@ -280,18 +282,22 @@ function closeIntro() {
 introVideo.addEventListener("ended", closeIntro);
 introVideo.addEventListener("error", closeIntro);
 
-// Video ochilmasa, animatsiyani yopish
 setTimeout(closeIntro, 12000);
 
+
 // CHAT SYSTEM
+
 const chat = document.getElementById("chat");
 const input = document.getElementById("userInput");
 const sendButton = document.getElementById("sendButton");
 const language = document.getElementById("language");
 const statusText = document.getElementById("status");
 
-// Suhbat xotirasi
+
+// SUHBAT XOTIRASI
+
 const HISTORY_KEY = "ozkarai_chat_history_v1";
+
 let history = [];
 
 function loadHistory() {
@@ -312,6 +318,7 @@ function loadHistory() {
       }
     }
   } catch (error) {
+    console.error("Xotirani yuklashda xatolik:", error);
     history = [];
   }
 }
@@ -323,9 +330,24 @@ function saveHistory() {
       JSON.stringify(history.slice(-20))
     );
   } catch (error) {
-    console.error("Suhbatni saqlashda xatolik:", error);
+    console.error("Xotirani saqlashda xatolik:", error);
   }
 }
+
+
+// YANGI OYNA
+
+function showHistory() {
+  chat.innerHTML = "";
+
+  addMessage(
+    "Salom! Men OZKARAI. Sizga qanday yordam bera olaman?",
+    "ai"
+  );
+}
+
+
+// XABAR CHIQARISH
 
 function addMessage(text, type) {
   const div = document.createElement("div");
@@ -337,31 +359,17 @@ function addMessage(text, type) {
   chat.scrollTop = chat.scrollHeight;
 }
 
-function showHistory() {
-  chat.innerHTML = "";
 
-  if (history.length === 0) {
-    addMessage(
-      "Salom! Men OZKARAI. Sizga qanday yordam bera olaman?",
-      "ai"
-    );
-    return;
-  }
+// SAHIFA OCHILGANDA
 
-  history.forEach(item => {
-    addMessage(
-      item.text,
-      item.role === "user" ? "user" : "ai"
-    );
-  });
-}
-
-// Sahifa ochilganda xotirani yuklash
 loadHistory();
 showHistory();
 
-// Xabar yuborish
+
+// XABAR YUBORISH
+
 async function sendMessage() {
+
   const message = input.value.trim();
 
   if (!message || sendButton.disabled) return;
@@ -374,16 +382,18 @@ async function sendMessage() {
   statusText.textContent = "OZKARAI javob tayyorlamoqda...";
 
   try {
-    // Oldingi suhbatni serverga yuborish
+
     const response = await fetch(
       "https://ozkarai.onrender.com/chat",
       {
         method: "POST",
+
         headers: {
           "Content-Type": "application/json"
         },
+
         body: JSON.stringify({
-          message,
+          message: message,
           language: language.value,
           history: history.slice(-20)
         })
@@ -402,13 +412,14 @@ async function sendMessage() {
 
     addMessage(data.answer, "ai");
 
-    // Faqat muvaffaqiyatli suhbatni xotirada saqlash
+
+    // XOTIRAGA SAQLASH
+
     history.push(
       { role: "user", text: message },
       { role: "model", text: data.answer }
     );
 
-    // Oxirgi 20 ta xabarni saqlash
     history = history.slice(-20);
 
     saveHistory();
@@ -416,6 +427,7 @@ async function sendMessage() {
     statusText.textContent = "OZKARAI tayyor!";
 
   } catch (error) {
+
     addMessage(
       "Xatolik: " + error.message,
       "ai"
@@ -428,13 +440,20 @@ async function sendMessage() {
   input.focus();
 }
 
+
+// TUGMA
+
 sendButton.addEventListener("click", sendMessage);
+
+
+// ENTER
 
 input.addEventListener("keydown", e => {
   if (e.key === "Enter") {
     sendMessage();
   }
 });
+
 </script>
 
 </body>
