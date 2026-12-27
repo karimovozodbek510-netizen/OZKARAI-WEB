@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -140,6 +139,31 @@ button{cursor:pointer}
   color:var(--muted);
   font-size:12px;
   line-height:1.7;
+}
+
+.author-credit{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  line-height:1.5;
+}
+.author-credit span{
+  color:var(--muted);
+  font-size:11px;
+}
+.author-credit a{
+  color:#6ee7b7;
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+.author-credit a:hover{
+  color:#a7f3d0;
+  text-decoration:underline;
 }
 
 .main{
@@ -580,6 +604,13 @@ button{cursor:pointer}
   <div class="sidebar-bottom">
     <strong>OZKAR</strong><br>
     Intelligent Assistant
+
+    <div class="author-credit">
+      <span>Platforma muallifi</span>
+      <a href="https://ozodbek-cv.vercel.app/" target="_blank" rel="noopener noreferrer">
+        Karimov Ozodbek Lochinbek o‘g‘li
+      </a>
+    </div>
   </div>
 
 </aside>
