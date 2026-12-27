@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OZKARAI — Your Personal AI Assistant</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -23,7 +22,10 @@ body{
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{font-size:25px;font-weight:bold;letter-spacing:2px}
 .logo span{color:#00d9ff}
-select{background:#111d3b;color:white;border:1px solid #31518d;padding:10px;border-radius:10px}
+select{
+ background:#111d3b;color:white;border:1px solid #31518d;
+ padding:10px;border-radius:10px;max-width:100%
+}
 main{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:35px}
 .orb{
  width:105px;height:105px;border-radius:50%;
@@ -34,43 +36,48 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:35
 @keyframes float{50%{transform:translateY(-12px)}}
 h1{font-size:38px;letter-spacing:5px;text-shadow:0 0 20px #00bfff}
 .subtitle{color:#7dd3fc;font-size:11px;letter-spacing:4px;margin-top:8px}
-#status{color:#94a3b8;margin-top:15px;text-align:center}
-.auth-box{
+#status{color:#94a3b8;margin-top:15px;text-align:center;line-height:1.5}
+
+.panel{
  width:100%;max-width:420px;margin-top:25px;
  padding:22px;background:#020819a8;
  border:1px solid #24365f;border-radius:16px
 }
-.auth-box h2{text-align:center;margin-bottom:18px;color:#7dd3fc}
-.auth-box input{
+.panel h2{text-align:center;margin-bottom:18px;color:#7dd3fc}
+.panel input{
  width:100%;padding:14px;margin-bottom:12px;
  border-radius:10px;border:1px solid #31518d;
  background:#0b1530;color:white;font-size:15px
 }
-.auth-buttons{display:flex;gap:10px}
-.auth-buttons button,.otp-box button,.admin-button{
- flex:1;padding:12px;border:0;border-radius:10px;
+.primary,.secondary,.small-button{
+ padding:12px;border:0;border-radius:10px;
  background:linear-gradient(135deg,#0284c7,#4f46e5);
  color:white;cursor:pointer;font-size:14px
 }
-#authMessage{text-align:center;color:#94a3b8;font-size:13px;margin-top:14px}
-.otp-box{display:none;margin-top:15px}
-.otp-box p{color:#94a3b8;font-size:13px;text-align:center;margin-bottom:12px}
-.otp-box button{width:100%;margin-top:5px}
-#backButton{background:#172b50;border:1px solid #31518d}
-#chatArea{width:100%;display:none;flex-direction:column;align-items:center}
+.primary{width:100%}
+.secondary{
+ background:#172b50;border:1px solid #31518d
+}
+button:disabled{opacity:.5;cursor:wait}
+#nameMessage,#adminLoginMessage{
+ text-align:center;color:#94a3b8;font-size:13px;margin-top:14px
+}
+#chatArea{
+ width:100%;display:none;flex-direction:column;align-items:center
+}
 .account{
  width:100%;max-width:650px;display:flex;
  justify-content:space-between;align-items:center;
  gap:10px;margin-top:20px;color:#94a3b8;font-size:13px;flex-wrap:wrap
 }
 .account-actions{display:flex;gap:8px;flex-wrap:wrap}
-#logoutButton,.small-button{
+.account-actions button{
  padding:8px 12px;border:1px solid #31518d;
  border-radius:8px;background:#172b50;color:white;cursor:pointer
 }
-.admin-button{
- display:none;flex:initial;padding:9px 13px;
- background:linear-gradient(135deg,#7c3aed,#2563eb)
+#adminButton{
+ background:linear-gradient(135deg,#7c3aed,#2563eb);
+ border:0
 }
 .chat{
  width:100%;max-width:650px;min-height:220px;
@@ -99,10 +106,6 @@ h1{font-size:38px;letter-spacing:5px;text-shadow:0 0 20px #00bfff}
  background:linear-gradient(135deg,#0284c7,#4f46e5);
  color:white;font-size:23px;cursor:pointer
 }
-button:disabled{opacity:.5;cursor:wait}
-footer{text-align:center;color:#64748b;font-size:11px;letter-spacing:2px;margin-top:25px}
-
-/* ADMIN PANEL */
 #adminPanel{
  display:none;width:100%;max-width:750px;margin-top:20px;
  padding:20px;background:#020819;
@@ -138,6 +141,8 @@ footer{text-align:center;color:#64748b;font-size:11px;letter-spacing:2px;margin-
 .admin-item .role{color:#7dd3fc;font-weight:bold}
 .admin-empty{color:#94a3b8;font-size:13px;padding:10px}
 #adminMessage{color:#94a3b8;font-size:12px;margin-top:12px}
+footer{text-align:center;color:#64748b;font-size:11px;letter-spacing:2px;margin-top:25px}
+
 @media(max-width:500px){
  .app{padding:15px}
  h1{font-size:30px}
@@ -149,12 +154,31 @@ footer{text-align:center;color:#64748b;font-size:11px;letter-spacing:2px;margin-
 
 <body>
 <div class="app">
+
 <header>
  <div class="logo">OZKAR<span>AI</span></div>
- <select id="language">
+
+ <select id="language" aria-label="Language">
   <option value="uz">🇺🇿 O‘zbekcha</option>
   <option value="ru">🇷🇺 Русский</option>
   <option value="en">🇬🇧 English</option>
+  <option value="kk">🇰🇿 Қазақша</option>
+  <option value="ky">🇰🇬 Кыргызча</option>
+  <option value="tr">🇹🇷 Türkçe</option>
+  <option value="ar">🇸🇦 العربية</option>
+  <option value="zh">🇨🇳 中文</option>
+  <option value="ko">🇰🇷 한국어</option>
+  <option value="ja">🇯🇵 日本語</option>
+  <option value="de">🇩🇪 Deutsch</option>
+  <option value="fr">🇫🇷 Français</option>
+  <option value="es">🇪🇸 Español</option>
+  <option value="it">🇮🇹 Italiano</option>
+  <option value="hi">🇮🇳 हिन्दी</option>
+  <option value="pt">🇵🇹 Português</option>
+  <option value="fa">🇮🇷 فارسی</option>
+  <option value="tg">🇹🇯 Тоҷикӣ</option>
+  <option value="tk">🇹🇲 Türkmençe</option>
+  <option value="ur">🇵🇰 اردو</option>
  </select>
 </header>
 
@@ -164,61 +188,75 @@ footer{text-align:center;color:#64748b;font-size:11px;letter-spacing:2px;margin-
  <p class="subtitle">YOUR PERSONAL AI ASSISTANT</p>
  <p id="status">Men sizga yordam berishga tayyorman!</p>
 
- <section class="auth-box" id="authBox">
-  <h2>OZKARAI hisobiga kirish</h2>
-  <input id="email" type="email" placeholder="Email manzilingiz" autocomplete="email">
-  <input id="password" type="password" placeholder="Parolingiz" autocomplete="current-password">
-
-  <div class="auth-buttons" id="authButtons">
-   <button id="loginButton">Kirish</button>
-   <button id="signupButton">Ro‘yxatdan o‘tish</button>
-  </div>
-
-  <div class="otp-box" id="otpBox">
-   <p>Gmail manzilingizga yuborilgan 6 xonali kodni kiriting.</p>
-   <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="6 xonali kod">
-   <button id="verifyButton">Kodni tasdiqlash</button>
-   <button id="backButton">Orqaga qaytish</button>
-  </div>
-
-  <p id="authMessage">Davom etish uchun hisobingizga kiring.</p>
+ <!-- ISM KIRITISH -->
+ <section class="panel" id="nameBox">
+  <h2 id="nameTitle">OZKARAI ga xush kelibsiz!</h2>
+  <input
+   id="nameInput"
+   type="text"
+   maxlength="40"
+   placeholder="Ismingizni kiriting"
+   autocomplete="name"
+  >
+  <button class="primary" id="startButton">Boshlash</button>
+  <p id="nameMessage">Davom etish uchun ismingizni kiriting.</p>
  </section>
 
+ <!-- CHAT -->
  <section id="chatArea">
+
   <div class="account">
-   <span id="accountEmail"></span>
+   <span id="accountName"></span>
+
    <div class="account-actions">
-    <button id="adminButton" class="admin-button">⚙ Admin Panel</button>
-    <button id="logoutButton">Chiqish</button>
+    <button id="adminButton">⚙ Admin Panel</button>
+    <button id="changeNameButton">Ismni almashtirish</button>
    </div>
   </div>
 
+  <!-- ADMIN PAROL OYNASI -->
+  <section class="panel" id="adminLoginBox" style="display:none">
+   <h2>Admin panelga kirish</h2>
+   <input
+    id="adminPassword"
+    type="password"
+    placeholder="Admin parolini kiriting"
+    autocomplete="current-password"
+   >
+   <button class="primary" id="adminLoginButton">Kirish</button>
+   <button class="secondary" id="cancelAdminLogin" style="width:100%;margin-top:8px">
+    Bekor qilish
+   </button>
+   <p id="adminLoginMessage"></p>
+  </section>
+
+  <!-- ADMIN PANEL -->
   <section id="adminPanel">
    <div class="admin-heading">
     <h2>⚙ OZKARAI ADMIN</h2>
-    <button id="closeAdmin" class="small-button">Yopish</button>
+    <button id="closeAdmin" class="secondary">Yopish</button>
    </div>
 
    <div class="admin-stats">
     <div class="stat-card">
-     <p>Jami foydalanuvchilar</p>
+     <p>Eski tizimdagi foydalanuvchilar</p>
      <strong id="totalUsers">0</strong>
     </div>
     <div class="stat-card">
-     <p>Ko‘rsatilgan xabarlar</p>
+     <p>Eski tizimdagi xabarlar</p>
      <strong id="totalMessages">0</strong>
     </div>
    </div>
 
    <div class="admin-section">
-    <h3>👥 Foydalanuvchilar</h3>
+    <h3>👥 Eski tizim foydalanuvchilari</h3>
     <div id="usersList" class="admin-list">
      <p class="admin-empty">Ma’lumot yuklanmoqda...</p>
     </div>
    </div>
 
    <div class="admin-section">
-    <h3>💬 Oxirgi yozishmalar</h3>
+    <h3>💬 Eski tizim yozishmalari</h3>
     <div id="messagesList" class="admin-list">
      <p class="admin-empty">Ma’lumot yuklanmoqda...</p>
     </div>
@@ -228,10 +266,16 @@ footer{text-align:center;color:#64748b;font-size:11px;letter-spacing:2px;margin-
   </section>
 
   <div id="chat" class="chat"></div>
+
   <div class="input-area">
-   <input id="userInput" placeholder="Xabaringizni yozing..." autocomplete="off">
+   <input
+    id="userInput"
+    placeholder="Xabaringizni yozing..."
+    autocomplete="off"
+   >
    <button id="sendButton">➤</button>
   </div>
+
  </section>
 </main>
 
@@ -239,43 +283,352 @@ footer{text-align:center;color:#64748b;font-size:11px;letter-spacing:2px;margin-
 </div>
 
 <script>
-// SUPABASE SOZLAMALARI
-const SUPABASE_URL = "https://umwblkabiacdvymfgusp.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_8egqgmRmgzxr5dgdv9d3ig_ghUiN6uA";
+"use strict";
 
-const supabaseClient = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_PUBLISHABLE_KEY
-);
-
+// SERVER MANZILI
 const API_URL = "https://ozkarai.onrender.com";
 
 // ELEMENTLAR
-const authBox = document.getElementById("authBox");
+const nameBox = document.getElementById("nameBox");
+const nameInput = document.getElementById("nameInput");
+const nameMessage = document.getElementById("nameMessage");
+const startButton = document.getElementById("startButton");
+
 const chatArea = document.getElementById("chatArea");
-const authMessage = document.getElementById("authMessage");
-const emailInput = document.getElementById("email");
-const passwordInput = document.getElementById("password");
-const accountEmail = document.getElementById("accountEmail");
+const accountName = document.getElementById("accountName");
 const chat = document.getElementById("chat");
 const input = document.getElementById("userInput");
 const sendButton = document.getElementById("sendButton");
 const language = document.getElementById("language");
 const statusText = document.getElementById("status");
-const otpBox = document.getElementById("otpBox");
-const otpInput = document.getElementById("otpInput");
-const authButtons = document.getElementById("authButtons");
 
 const adminButton = document.getElementById("adminButton");
 const adminPanel = document.getElementById("adminPanel");
+const adminLoginBox = document.getElementById("adminLoginBox");
+const adminPassword = document.getElementById("adminPassword");
+const adminLoginButton = document.getElementById("adminLoginButton");
+const adminLoginMessage = document.getElementById("adminLoginMessage");
 
-let currentUser = null;
+// HOLAT
+let currentName = "";
 let history = [];
 let sending = false;
-let signupEmail = "";
+let adminToken = sessionStorage.getItem("ozkarai_admin_token") || "";
 
-// XABAR CHIQARISH
-function addMessage(text, type) {
+// TIL MATNLARI
+const translations = {
+ uz:{
+  welcome:"OZKARAI ga xush kelibsiz!",
+  name:"Ismingizni kiriting",
+  start:"Boshlash",
+  nameHint:"Davom etish uchun ismingizni kiriting.",
+  ready:"Men sizga yordam berishga tayyorman!",
+  chat:"Xabaringizni yozing...",
+  admin:"⚙ Admin Panel",
+  change:"Ismni almashtirish",
+  greeting:"Salom! Men OZKARAI. Sizga qanday yordam bera olaman?",
+  loading:"OZKARAI javob tayyorlamoqda...",
+  done:"OZKARAI tayyor!",
+  error:"Ulanishda muammo yuz berdi."
+ },
+ ru:{
+  welcome:"Добро пожаловать в OZKARAI!",
+  name:"Введите ваше имя",
+  start:"Начать",
+  nameHint:"Введите имя, чтобы продолжить.",
+  ready:"Я готов вам помочь!",
+  chat:"Напишите сообщение...",
+  admin:"⚙ Админ-панель",
+  change:"Изменить имя",
+  greeting:"Здравствуйте! Я OZKARAI. Чем могу помочь?",
+  loading:"OZKARAI готовит ответ...",
+  done:"OZKARAI готов!",
+  error:"Проблема с подключением."
+ },
+ en:{
+  welcome:"Welcome to OZKARAI!",
+  name:"Enter your name",
+  start:"Start",
+  nameHint:"Enter your name to continue.",
+  ready:"I'm ready to help you!",
+  chat:"Write your message...",
+  admin:"⚙ Admin Panel",
+  change:"Change name",
+  greeting:"Hello! I'm OZKARAI. How can I help you?",
+  loading:"OZKARAI is preparing an answer...",
+  done:"OZKARAI is ready!",
+  error:"Connection problem."
+ },
+ kk:{
+  welcome:"OZKARAI-ға қош келдіңіз!",
+  name:"Атыңызды енгізіңіз",
+  start:"Бастау",
+  nameHint:"Жалғастыру үшін атыңызды енгізіңіз.",
+  ready:"Мен сізге көмектесуге дайынмын!",
+  chat:"Хабарыңызды жазыңыз...",
+  admin:"⚙ Әкімші панелі",
+  change:"Атын өзгерту",
+  greeting:"Сәлем! Мен OZKARAI-мын. Қалай көмектесе аламын?",
+  loading:"OZKARAI жауап дайындауда...",
+  done:"OZKARAI дайын!",
+  error:"Қосылым қатесі."
+ },
+ ky:{
+  welcome:"OZKARAI'га кош келиңиз!",
+  name:"Атыңызды жазыңыз",
+  start:"Баштоо",
+  nameHint:"Улантуу үчүн атыңызды жазыңыз.",
+  ready:"Мен сизге жардам берүүгө даярмын!",
+  chat:"Билдирүүңүздү жазыңыз...",
+  admin:"⚙ Админ панели",
+  change:"Атын өзгөртүү",
+  greeting:"Салам! Мен OZKARAI. Сизге кантип жардам бере алам?",
+  loading:"OZKARAI жооп даярдап жатат...",
+  done:"OZKARAI даяр!",
+  error:"Туташуу катасы."
+ },
+ tr:{
+  welcome:"OZKARAI'ya hoş geldiniz!",
+  name:"Adınızı girin",
+  start:"Başla",
+  nameHint:"Devam etmek için adınızı girin.",
+  ready:"Size yardımcı olmaya hazırım!",
+  chat:"Mesajınızı yazın...",
+  admin:"⚙ Yönetici Paneli",
+  change:"Adı değiştir",
+  greeting:"Merhaba! Ben OZKARAI. Size nasıl yardımcı olabilirim?",
+  loading:"OZKARAI yanıt hazırlıyor...",
+  done:"OZKARAI hazır!",
+  error:"Bağlantı sorunu."
+ },
+ ar:{
+  welcome:"مرحباً بك في OZKARAI!",
+  name:"أدخل اسمك",
+  start:"ابدأ",
+  nameHint:"أدخل اسمك للمتابعة.",
+  ready:"أنا مستعد لمساعدتك!",
+  chat:"اكتب رسالتك...",
+  admin:"⚙ لوحة الإدارة",
+  change:"تغيير الاسم",
+  greeting:"مرحباً! أنا OZKARAI. كيف يمكنني مساعدتك؟",
+  loading:"OZKARAI يجهز الإجابة...",
+  done:"OZKARAI جاهز!",
+  error:"مشكلة في الاتصال."
+ },
+ zh:{
+  welcome:"欢迎来到 OZKARAI！",
+  name:"请输入您的姓名",
+  start:"开始",
+  nameHint:"请输入姓名以继续。",
+  ready:"我随时准备帮助您！",
+  chat:"输入您的消息...",
+  admin:"⚙ 管理面板",
+  change:"更改姓名",
+  greeting:"你好！我是 OZKARAI。有什么可以帮您？",
+  loading:"OZKARAI 正在准备回答...",
+  done:"OZKARAI 已准备就绪！",
+  error:"连接出现问题。"
+ },
+ ko:{
+  welcome:"OZKARAI에 오신 것을 환영합니다!",
+  name:"이름을 입력하세요",
+  start:"시작",
+  nameHint:"계속하려면 이름을 입력하세요.",
+  ready:"도와드릴 준비가 되었습니다!",
+  chat:"메시지를 입력하세요...",
+  admin:"⚙ 관리자 패널",
+  change:"이름 변경",
+  greeting:"안녕하세요! 저는 OZKARAI입니다. 무엇을 도와드릴까요?",
+  loading:"OZKARAI가 답변을 준비하고 있습니다...",
+  done:"OZKARAI 준비 완료!",
+  error:"연결 문제가 발생했습니다."
+ },
+ ja:{
+  welcome:"OZKARAIへようこそ！",
+  name:"名前を入力してください",
+  start:"開始",
+  nameHint:"続行するには名前を入力してください。",
+  ready:"お手伝いする準備ができています！",
+  chat:"メッセージを入力...",
+  admin:"⚙ 管理パネル",
+  change:"名前を変更",
+  greeting:"こんにちは！OZKARAIです。どのようにお手伝いできますか？",
+  loading:"OZKARAIが回答を準備しています...",
+  done:"OZKARAIの準備ができました！",
+  error:"接続に問題があります。"
+ },
+ de:{
+  welcome:"Willkommen bei OZKARAI!",
+  name:"Geben Sie Ihren Namen ein",
+  start:"Starten",
+  nameHint:"Geben Sie Ihren Namen ein, um fortzufahren.",
+  ready:"Ich bin bereit, Ihnen zu helfen!",
+  chat:"Schreiben Sie Ihre Nachricht...",
+  admin:"⚙ Admin-Panel",
+  change:"Namen ändern",
+  greeting:"Hallo! Ich bin OZKARAI. Wie kann ich Ihnen helfen?",
+  loading:"OZKARAI bereitet eine Antwort vor...",
+  done:"OZKARAI ist bereit!",
+  error:"Verbindungsproblem."
+ },
+ fr:{
+  welcome:"Bienvenue sur OZKARAI !",
+  name:"Entrez votre nom",
+  start:"Commencer",
+  nameHint:"Entrez votre nom pour continuer.",
+  ready:"Je suis prêt à vous aider !",
+  chat:"Écrivez votre message...",
+  admin:"⚙ Panneau admin",
+  change:"Changer de nom",
+  greeting:"Bonjour ! Je suis OZKARAI. Comment puis-je vous aider ?",
+  loading:"OZKARAI prépare une réponse...",
+  done:"OZKARAI est prêt !",
+  error:"Problème de connexion."
+ },
+ es:{
+  welcome:"¡Bienvenido a OZKARAI!",
+  name:"Introduce tu nombre",
+  start:"Comenzar",
+  nameHint:"Introduce tu nombre para continuar.",
+  ready:"¡Estoy listo para ayudarte!",
+  chat:"Escribe tu mensaje...",
+  admin:"⚙ Panel de administración",
+  change:"Cambiar nombre",
+  greeting:"¡Hola! Soy OZKARAI. ¿Cómo puedo ayudarte?",
+  loading:"OZKARAI está preparando una respuesta...",
+  done:"¡OZKARAI está listo!",
+  error:"Problema de conexión."
+ },
+ it:{
+  welcome:"Benvenuto su OZKARAI!",
+  name:"Inserisci il tuo nome",
+  start:"Inizia",
+  nameHint:"Inserisci il tuo nome per continuare.",
+  ready:"Sono pronto ad aiutarti!",
+  chat:"Scrivi il tuo messaggio...",
+  admin:"⚙ Pannello admin",
+  change:"Cambia nome",
+  greeting:"Ciao! Sono OZKARAI. Come posso aiutarti?",
+  loading:"OZKARAI sta preparando una risposta...",
+  done:"OZKARAI è pronto!",
+  error:"Problema di connessione."
+ },
+ hi:{
+  welcome:"OZKARAI में आपका स्वागत है!",
+  name:"अपना नाम दर्ज करें",
+  start:"शुरू करें",
+  nameHint:"जारी रखने के लिए अपना नाम दर्ज करें।",
+  ready:"मैं आपकी मदद के लिए तैयार हूँ!",
+  chat:"अपना संदेश लिखें...",
+  admin:"⚙ एडमिन पैनल",
+  change:"नाम बदलें",
+  greeting:"नमस्ते! मैं OZKARAI हूँ। मैं आपकी क्या मदद कर सकता हूँ?",
+  loading:"OZKARAI जवाब तैयार कर रहा है...",
+  done:"OZKARAI तैयार है!",
+  error:"कनेक्शन में समस्या।"
+ },
+ pt:{
+  welcome:"Bem-vindo ao OZKARAI!",
+  name:"Digite seu nome",
+  start:"Começar",
+  nameHint:"Digite seu nome para continuar.",
+  ready:"Estou pronto para ajudar!",
+  chat:"Escreva sua mensagem...",
+  admin:"⚙ Painel de administração",
+  change:"Alterar nome",
+  greeting:"Olá! Sou o OZKARAI. Como posso ajudar?",
+  loading:"OZKARAI está preparando uma resposta...",
+  done:"OZKARAI está pronto!",
+  error:"Problema de conexão."
+ },
+ fa:{
+  welcome:"به OZKARAI خوش آمدید!",
+  name:"نام خود را وارد کنید",
+  start:"شروع",
+  nameHint:"برای ادامه نام خود را وارد کنید.",
+  ready:"من آماده کمک به شما هستم!",
+  chat:"پیام خود را بنویسید...",
+  admin:"⚙ پنل مدیریت",
+  change:"تغییر نام",
+  greeting:"سلام! من OZKARAI هستم. چگونه می‌توانم کمک کنم؟",
+  loading:"OZKARAI در حال آماده‌سازی پاسخ است...",
+  done:"OZKARAI آماده است!",
+  error:"مشکل در اتصال."
+ },
+ tg:{
+  welcome:"Ба OZKARAI хуш омадед!",
+  name:"Номи худро ворид кунед",
+  start:"Оғоз",
+  nameHint:"Барои идома номатонро ворид кунед.",
+  ready:"Ман омодаам ба шумо кӯмак кунам!",
+  chat:"Паёми худро нависед...",
+  admin:"⚙ Панели администратор",
+  change:"Тағйири ном",
+  greeting:"Салом! Ман OZKARAI ҳастам. Чӣ гуна кӯмак кунам?",
+  loading:"OZKARAI ҷавоб омода мекунад...",
+  done:"OZKARAI омода аст!",
+  error:"Мушкилоти пайвастшавӣ."
+ },
+ tk:{
+  welcome:"OZKARAI-a hoş geldiňiz!",
+  name:"Adyňyzy giriziň",
+  start:"Başla",
+  nameHint:"Dowam etmek üçin adyňyzy giriziň.",
+  ready:"Size kömek etmäge taýýar!",
+  chat:"Habaryňyzy ýazyň...",
+  admin:"⚙ Admin paneli",
+  change:"Ady üýtget",
+  greeting:"Salam! Men OZKARAI. Size nädip kömek edip bilerin?",
+  loading:"OZKARAI jogap taýýarlaýar...",
+  done:"OZKARAI taýýar!",
+  error:"Baglanyşyk meselesi."
+ },
+ ur:{
+  welcome:"OZKARAI میں خوش آمدید!",
+  name:"اپنا نام درج کریں",
+  start:"شروع کریں",
+  nameHint:"جاری رکھنے کے لیے اپنا نام درج کریں۔",
+  ready:"میں آپ کی مدد کے لیے تیار ہوں!",
+  chat:"اپنا پیغام لکھیں...",
+  admin:"⚙ ایڈمن پینل",
+  change:"نام تبدیل کریں",
+  greeting:"السلام علیکم! میں OZKARAI ہوں۔ میں آپ کی کیا مدد کر سکتا ہوں؟",
+  loading:"OZKARAI جواب تیار کر رہا ہے...",
+  done:"OZKARAI تیار ہے!",
+  error:"کنکشن میں مسئلہ۔"
+ }
+};
+
+// TANLANGAN TIL MATNLARINI YANGILASH
+function t(key){
+ const lang = language.value;
+ return translations[lang]?.[key] || translations.en[key] || key;
+}
+
+function updateInterface(){
+ document.getElementById("nameTitle").textContent = t("welcome");
+ nameInput.placeholder = t("name");
+ startButton.textContent = t("start");
+ nameMessage.textContent = t("nameHint");
+ statusText.textContent = t("ready");
+ input.placeholder = t("chat");
+ adminButton.textContent = t("admin");
+ document.getElementById("changeNameButton").textContent = t("change");
+ document.documentElement.lang = language.value;
+ document.documentElement.dir =
+  ["ar","fa","ur"].includes(language.value) ? "rtl" : "ltr";
+}
+
+language.value = localStorage.getItem("ozkarai_language") || "uz";
+updateInterface();
+
+language.addEventListener("change", () => {
+ localStorage.setItem("ozkarai_language", language.value);
+ updateInterface();
+});
+
+// XABARLARNI EKRANGA CHIQARISH
+function addMessage(text, type){
  const div = document.createElement("div");
  div.className = "message " + type;
  div.textContent = text;
@@ -283,195 +636,270 @@ function addMessage(text, type) {
  chat.scrollTop = chat.scrollHeight;
 }
 
-function showNewChat() {
- chat.innerHTML = "";
- addMessage(
-  "Salom! Men OZKARAI. Sizga qanday yordam bera olaman?",
-  "ai"
- );
+// TARIX UCHUN ALOHIDA KALIT
+function getHistoryKey(){
+ return "ozkarai_history_v1_" + encodeURIComponent(currentName.toLowerCase());
 }
 
-// RO‘YXATDAN O‘TISH
-document.getElementById("signupButton").addEventListener("click", async () => {
- const email = emailInput.value.trim();
- const password = passwordInput.value;
+// TARIXNI SAQLASH
+function saveHistory(){
+ try{
+  localStorage.setItem(getHistoryKey(), JSON.stringify(history.slice(-40)));
+ }catch(error){
+  console.error("Tarixni saqlashda xatolik:", error);
+ }
+}
 
- if (!email || password.length < 6) {
-  authMessage.textContent = "Email va kamida 6 belgili parol kiriting.";
+// TARIXNI YUKLASH
+function loadHistory(){
+ try{
+  const saved = localStorage.getItem(getHistoryKey());
+  const parsed = saved ? JSON.parse(saved) : [];
+
+  if(!Array.isArray(parsed)) return [];
+
+  return parsed.filter(item =>
+   item &&
+   ["user","model"].includes(item.role) &&
+   typeof item.text === "string"
+  ).slice(-40);
+ }catch(error){
+  console.error("Tarixni yuklashda xatolik:", error);
+  return [];
+ }
+}
+
+// CHATNI KO‘RSATISH
+function renderChat(){
+ chat.replaceChildren();
+
+ if(history.length === 0){
+  addMessage(t("greeting"), "ai");
   return;
  }
 
- const button = document.getElementById("signupButton");
- button.disabled = true;
- authMessage.textContent = "Hisob yaratilmoqda...";
+ history.forEach(item => {
+  addMessage(item.text, item.role === "user" ? "user" : "ai");
+ });
+}
 
- try {
-  const { data, error } = await supabaseClient.auth.signUp({
-   email,
-   password
+// CHATNI OCHISH
+function enterChat(name){
+ currentName = name.trim();
+ history = loadHistory();
+
+ localStorage.setItem("ozkarai_name", currentName);
+
+ nameBox.style.display = "none";
+ chatArea.style.display = "flex";
+ adminPanel.style.display = "none";
+ adminLoginBox.style.display = "none";
+
+ accountName.textContent = "👤 " + currentName;
+ renderChat();
+
+ statusText.textContent = t("ready");
+ input.focus();
+}
+
+// ISM BILAN BOSHLASH
+function startApp(){
+ const name = nameInput.value.trim();
+
+ if(name.length < 2){
+  nameMessage.textContent =
+   language.value === "uz"
+    ? "Iltimos, ismingizni kamida 2 ta harf bilan kiriting."
+    : "Please enter a name with at least 2 characters.";
+  return;
+ }
+
+ enterChat(name);
+}
+
+startButton.addEventListener("click", startApp);
+
+nameInput.addEventListener("keydown", event => {
+ if(event.key === "Enter") startApp();
+});
+
+// AVVAL SAQLANGAN ISMNI TEKSHIRISH
+function initialize(){
+ const savedName = localStorage.getItem("ozkarai_name");
+
+ if(savedName && savedName.trim().length >= 2){
+  enterChat(savedName);
+ }else{
+  nameBox.style.display = "block";
+  chatArea.style.display = "none";
+ }
+}
+
+initialize();
+
+// ISMNI ALMASHTIRISH
+document.getElementById("changeNameButton").addEventListener("click", () => {
+ localStorage.removeItem("ozkarai_name");
+ currentName = "";
+ history = [];
+
+ chatArea.style.display = "none";
+ nameBox.style.display = "block";
+ nameInput.value = "";
+ nameMessage.textContent = t("nameHint");
+ statusText.textContent = t("ready");
+ nameInput.focus();
+});
+
+// AI XABAR YUBORISH
+async function sendMessage(){
+ const message = input.value.trim();
+
+ if(!message || sending || !currentName) return;
+
+ sending = true;
+ addMessage(message, "user");
+ input.value = "";
+ sendButton.disabled = true;
+ statusText.textContent = t("loading");
+
+ const previousHistory = history.slice(-20);
+
+ try{
+  const response = await fetch(API_URL + "/chat", {
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    message,
+    name:currentName,
+    language:language.value,
+    history:previousHistory
+   })
   });
 
-  if (error) throw error;
+  let data;
 
-  if (data.session) {
-   await enterAccount(data.user);
-   return;
+  try{
+   data = await response.json();
+  }catch{
+   throw new Error("Serverdan noto‘g‘ri javob keldi.");
   }
 
-  signupEmail = email;
-  authButtons.style.display = "none";
-  otpBox.style.display = "block";
-  passwordInput.style.display = "none";
-  emailInput.readOnly = true;
-
-  authMessage.textContent =
-   "Tasdiqlash kodi emailingizga yuborildi. Gmail pochtangizni tekshiring.";
-
-  otpInput.focus();
-
- } catch (error) {
-  authMessage.textContent = error.message;
- } finally {
-  button.disabled = false;
- }
-});
-
-// KODNI TASDIQLASH
-document.getElementById("verifyButton").addEventListener("click", async () => {
- const token = otpInput.value.trim();
-
- if (!signupEmail || !/^\d{6}$/.test(token)) {
-  authMessage.textContent = "6 xonali to‘g‘ri kodni kiriting.";
-  return;
- }
-
- const button = document.getElementById("verifyButton");
- button.disabled = true;
- authMessage.textContent = "Kod tekshirilmoqda...";
-
- try {
-  const { data, error } = await supabaseClient.auth.verifyOtp({
-   email: signupEmail,
-   token,
-   type: "signup"
-  });
-
-  if (error) throw error;
-  if (!data.user) throw new Error("Foydalanuvchi ma’lumoti topilmadi.");
-
-  await enterAccount(data.user);
-
- } catch (error) {
-  authMessage.textContent = error.message;
- } finally {
-  button.disabled = false;
- }
-});
-
-// ORQAGA
-document.getElementById("backButton").addEventListener("click", () => {
- otpBox.style.display = "none";
- authButtons.style.display = "flex";
- passwordInput.style.display = "block";
- emailInput.readOnly = false;
- otpInput.value = "";
- signupEmail = "";
- authMessage.textContent = "Davom etish uchun hisobingizga kiring.";
-});
-
-// KIRISH
-document.getElementById("loginButton").addEventListener("click", async () => {
- const email = emailInput.value.trim();
- const password = passwordInput.value;
-
- if (!email || !password) {
-  authMessage.textContent = "Email va parolni kiriting.";
-  return;
- }
-
- const button = document.getElementById("loginButton");
- button.disabled = true;
- authMessage.textContent = "Tekshirilmoqda...";
-
- try {
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-   email,
-   password
-  });
-
-  if (error) throw error;
-  await enterAccount(data.user);
-
- } catch (error) {
-  authMessage.textContent = error.message;
- } finally {
-  button.disabled = false;
- }
-});
-
-// XOTIRANI YUKLASH
-async function loadCloudHistory() {
- const { data, error } = await supabaseClient
-  .from("ozkarai_messages")
-  .select("role, content, created_at")
-  .eq("user_id", currentUser.id)
-  .order("created_at", { ascending: true })
-  .limit(100);
-
- if (error) throw error;
-
- history = (data || []).map(item => ({
-  role: item.role === "assistant" ? "model" : "user",
-  text: item.content
- })).slice(-20);
-}
-
-// XABAR SAQLASH
-async function saveCloudMessage(role, content) {
- const { error } = await supabaseClient
-  .from("ozkarai_messages")
-  .insert({
-   user_id: currentUser.id,
-   role,
-   content
-  });
-
- if (error) throw error;
-}
-
-// ADMIN HUQUQINI SERVERDAN TEKSHIRISH
-async function checkAdminAccess() {
- adminButton.style.display = "none";
-
- const { data, error } = await supabaseClient.auth.getSession();
-
- if (error || !data.session) return;
-
- try {
-  const response = await fetch(API_URL + "/admin/data", {
-   method: "GET",
-   headers: {
-    "Authorization": "Bearer " + data.session.access_token
-   }
-  });
-
-  if (response.ok) {
-   adminButton.style.display = "block";
+  if(!response.ok){
+   throw new Error(data.error || "Server xatosi: " + response.status);
   }
- } catch (error) {
-  console.error("Admin tekshiruvi:", error);
+
+  if(!data.answer){
+   throw new Error("AI javob qaytarmadi.");
+  }
+
+  addMessage(data.answer, "ai");
+
+  history.push(
+   {role:"user",text:message},
+   {role:"model",text:data.answer}
+  );
+
+  history = history.slice(-40);
+  saveHistory();
+
+  statusText.textContent = t("done");
+
+ }catch(error){
+  addMessage("Xatolik: " + error.message, "ai");
+  statusText.textContent = t("error");
+  console.error(error);
+ }finally{
+  sending = false;
+  sendButton.disabled = false;
+  input.focus();
  }
 }
 
-// ADMIN RO‘YXATLARINI XAVFSIZ CHIQARISH
-function addAdminItem(container, lines) {
+sendButton.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", event => {
+ if(event.key === "Enter") sendMessage();
+});
+
+// ADMIN PANELGA KIRISH OYNASI
+adminButton.addEventListener("click", () => {
+ adminPanel.style.display = "none";
+ adminLoginBox.style.display = "block";
+ adminLoginMessage.textContent = "";
+ adminPassword.value = "";
+
+ adminLoginBox.scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+
+ adminPassword.focus();
+});
+
+// ADMIN PAROLINI SERVERGA TEKSHIRTIRISH
+adminLoginButton.addEventListener("click", async () => {
+ const password = adminPassword.value;
+
+ if(!password){
+  adminLoginMessage.textContent = "Admin parolini kiriting.";
+  return;
+ }
+
+ adminLoginButton.disabled = true;
+ adminLoginMessage.textContent = "Tekshirilmoqda...";
+
+ try{
+  const response = await fetch(API_URL + "/admin/login", {
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({password})
+  });
+
+  const result = await response.json();
+
+  if(!response.ok || !result.token){
+   throw new Error(result.error || "Admin paroli noto‘g‘ri.");
+  }
+
+  adminToken = result.token;
+  sessionStorage.setItem("ozkarai_admin_token", adminToken);
+
+  adminPassword.value = "";
+  adminLoginBox.style.display = "none";
+
+  await loadAdminData();
+
+ }catch(error){
+  adminLoginMessage.textContent = error.message;
+ }finally{
+  adminLoginButton.disabled = false;
+ }
+});
+
+adminPassword.addEventListener("keydown", event => {
+ if(event.key === "Enter") adminLoginButton.click();
+});
+
+// ADMIN KIRISH OYNASINI YOPISH
+document.getElementById("cancelAdminLogin").addEventListener("click", () => {
+ adminLoginBox.style.display = "none";
+ adminPassword.value = "";
+});
+
+// ADMIN MA’LUMOTLARINI XAVFSIZ CHIQARISH
+function addAdminItem(container, lines){
  const item = document.createElement("div");
  item.className = "admin-item";
 
  lines.forEach(line => {
   const p = document.createElement("p");
   p.textContent = line.text;
-  if (line.className) p.className = line.className;
+  if(line.className) p.className = line.className;
   item.appendChild(p);
  });
 
@@ -479,7 +907,7 @@ function addAdminItem(container, lines) {
 }
 
 // ADMIN MA’LUMOTLARINI OLISH
-async function loadAdminData() {
+async function loadAdminData(){
  const message = document.getElementById("adminMessage");
  const usersList = document.getElementById("usersList");
  const messagesList = document.getElementById("messagesList");
@@ -489,200 +917,106 @@ async function loadAdminData() {
 
  message.textContent = "Ma’lumotlar yuklanmoqda...";
 
- try {
-  const { data, error } = await supabaseClient.auth.getSession();
-
-  if (error || !data.session) {
-   throw new Error("Hisob sessiyasi topilmadi. Qayta kiring.");
+ try{
+  if(!adminToken){
+   throw new Error("Admin sessiyasi topilmadi. Qayta kiring.");
   }
 
   const response = await fetch(API_URL + "/admin/data", {
-   headers: {
-    "Authorization": "Bearer " + data.session.access_token
+   method:"GET",
+   headers:{
+    "Authorization":"Bearer " + adminToken
    }
   });
 
   const result = await response.json();
 
-  if (!response.ok) {
-   throw new Error(result.error || "Admin huquqi tekshirilmadi.");
+  if(response.status === 401 || response.status === 403){
+   adminToken = "";
+   sessionStorage.removeItem("ozkarai_admin_token");
+   adminPanel.style.display = "none";
+   adminLoginBox.style.display = "block";
+   throw new Error("Admin sessiyasi tugagan. Parol bilan qayta kiring.");
   }
 
-  document.getElementById("totalUsers").textContent =
-   result.statistics?.totalUsers ?? result.users?.length ?? 0;
-
-  document.getElementById("totalMessages").textContent =
-   result.statistics?.totalMessages ?? result.messages?.length ?? 0;
+  if(!response.ok){
+   throw new Error(result.error || "Admin ma’lumotlarini olishda xatolik.");
+  }
 
   const users = result.users || [];
   const messages = result.messages || [];
 
-  if (!users.length) {
-   usersList.innerHTML = '<p class="admin-empty">Foydalanuvchilar yo‘q.</p>';
-  } else {
+  document.getElementById("totalUsers").textContent =
+   result.statistics?.totalUsers ?? users.length;
+
+  document.getElementById("totalMessages").textContent =
+   result.statistics?.totalMessages ?? messages.length;
+
+  if(!users.length){
+   const empty = document.createElement("p");
+   empty.className = "admin-empty";
+   empty.textContent = "Eski tizimda foydalanuvchilar topilmadi.";
+   usersList.appendChild(empty);
+  }else{
    users.forEach(user => {
-    addAdminItem(usersList, [
-     {text: user.email || "Email mavjud emas"},
-     {text: "ID: " + user.id, className: "muted"},
-     {text: "Ro‘yxatdan o‘tgan: " + (user.created_at || "Noma’lum"), className: "muted"},
-     {text: "Email tasdiqlangan: " + (user.confirmed ? "Ha" : "Yo‘q"), className: "muted"},
-     {text: "Oxirgi kirish: " + (user.last_sign_in_at || "Hali kirmagan"), className: "muted"}
+    addAdminItem(usersList,[
+     {text:user.email || "Email mavjud emas"},
+     {text:"ID: " + (user.id || ""),className:"muted"},
+     {text:"Ro‘yxatdan o‘tgan: " + (user.created_at || "Noma’lum"),className:"muted"},
+     {text:"Email tasdiqlangan: " + (user.confirmed ? "Ha" : "Yo‘q"),className:"muted"},
+     {text:"Oxirgi kirish: " + (user.last_sign_in_at || "Hali kirmagan"),className:"muted"}
     ]);
    });
   }
 
-  if (!messages.length) {
-   messagesList.innerHTML = '<p class="admin-empty">Xabarlar yo‘q.</p>';
-  } else {
+  if(!messages.length){
+   const empty = document.createElement("p");
+   empty.className = "admin-empty";
+   empty.textContent = "Eski tizimda xabarlar topilmadi.";
+   messagesList.appendChild(empty);
+  }else{
    messages.forEach(item => {
-    addAdminItem(messagesList, [
-     {text: item.role === "user" ? "Foydalanuvchi" : "OZKARAI", className: "role"},
-     {text: item.content || ""},
-     {text: "Foydalanuvchi ID: " + item.user_id, className: "muted"},
-     {text: item.created_at || "", className: "muted"}
+    addAdminItem(messagesList,[
+     {
+      text:item.role === "user" ? "Foydalanuvchi" : "OZKARAI",
+      className:"role"
+     },
+     {text:item.content || ""},
+     {text:"Foydalanuvchi ID: " + (item.user_id || ""),className:"muted"},
+     {text:item.created_at || "",className:"muted"}
     ]);
    });
   }
 
-  message.textContent = "Ma’lumotlar muvaffaqiyatli yuklandi.";
+  adminPanel.style.display = "block";
+  adminPanel.scrollIntoView({behavior:"smooth",block:"start"});
 
- } catch (error) {
+  message.textContent =
+   "Eski tizim ma’lumotlari muvaffaqiyatli yuklandi.";
+
+ }catch(error){
   message.textContent = error.message;
+  console.error(error);
  }
 }
-
-// HISOBGA KIRISH
-async function enterAccount(user) {
- currentUser = user;
- authBox.style.display = "none";
- chatArea.style.display = "flex";
- accountEmail.textContent = user.email || "OZKARAI foydalanuvchisi";
- statusText.textContent = "Xotira yuklanmoqda...";
-
- adminPanel.style.display = "none";
-
- await checkAdminAccess();
-
- try {
-  await loadCloudHistory();
-  showNewChat();
-  statusText.textContent = "OZKARAI tayyor!";
- } catch (error) {
-  statusText.textContent = "Xotirani yuklashda xatolik: " + error.message;
- }
-}
-
-// ADMIN PANELNI OCHISH
-adminButton.addEventListener("click", async () => {
- adminPanel.style.display = "block";
- adminPanel.scrollIntoView({behavior: "smooth", block: "start"});
- await loadAdminData();
-});
 
 // ADMIN PANELNI YOPISH
 document.getElementById("closeAdmin").addEventListener("click", () => {
  adminPanel.style.display = "none";
 });
 
-// CHIQISH
-document.getElementById("logoutButton").addEventListener("click", async () => {
- const { error } = await supabaseClient.auth.signOut();
-
- if (error) {
-  statusText.textContent = error.message;
-  return;
- }
-
- currentUser = null;
- history = [];
- adminButton.style.display = "none";
+// ADMIN PANELDAN CHIQISH
+// Bu faqat ushbu brauzer sessiyasidagi admin tokenini o‘chiradi.
+document.getElementById("closeAdmin").addEventListener("dblclick", () => {
+ adminToken = "";
+ sessionStorage.removeItem("ozkarai_admin_token");
  adminPanel.style.display = "none";
- chat.innerHTML = "";
- chatArea.style.display = "none";
- authBox.style.display = "block";
- authMessage.textContent = "Hisobingizdan chiqdingiz.";
 });
 
-// SAHIFA OCHILGANDA
-async function initialize() {
- const { data, error } = await supabaseClient.auth.getSession();
-
- if (error) {
-  authMessage.textContent = error.message;
-  return;
- }
-
- if (data.session) {
-  await enterAccount(data.session.user);
- }
-}
-
-initialize();
-
-// AI XABAR YUBORISH
-async function sendMessage() {
- const message = input.value.trim();
-
- if (!message || sending || !currentUser) return;
-
- sending = true;
- addMessage(message, "user");
- input.value = "";
- sendButton.disabled = true;
- statusText.textContent = "OZKARAI javob tayyorlamoqda...";
-
- try {
-  const response = await fetch(API_URL + "/chat", {
-   method: "POST",
-   headers: {"Content-Type": "application/json"},
-   body: JSON.stringify({
-    message,
-    language: language.value,
-    history: history.slice(-20)
-   })
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-   throw new Error(data.error || "Server xatosi");
-  }
-
-  if (!data.answer) throw new Error("AI javob qaytarmadi.");
-
-  addMessage(data.answer, "ai");
-
-  await saveCloudMessage("user", message);
-  await saveCloudMessage("assistant", data.answer);
-
-  history.push(
-   {role: "user", text: message},
-   {role: "model", text: data.answer}
-  );
-
-  history = history.slice(-20);
-  statusText.textContent = "OZKARAI tayyor!";
-
- } catch (error) {
-  addMessage("Xatolik: " + error.message, "ai");
-  statusText.textContent = "Ulanishda muammo yuz berdi.";
- }
-
- sending = false;
- sendButton.disabled = false;
- input.focus();
-}
-
-sendButton.addEventListener("click", sendMessage);
-
-input.addEventListener("keydown", event => {
- if (event.key === "Enter") sendMessage();
-});
-
-otpInput.addEventListener("keydown", event => {
- if (event.key === "Enter") {
-  document.getElementById("verifyButton").click();
- }
+// SAHIFA YOPILISHI YOKI QAYTA YUKLANISHI OLDIDAN
+// Chat tarixi localStorage'da saqlanadi.
+window.addEventListener("beforeunload", () => {
+ if(currentName) saveHistory();
 });
 </script>
 </body>
