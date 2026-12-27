@@ -72,6 +72,17 @@ button{cursor:pointer}
   letter-spacing:2px;
 }
 
+.close-menu{
+  display:none;
+  margin-left:auto;
+  background:transparent;
+  border:0;
+  color:white;
+  font-size:29px;
+  line-height:1;
+  padding:3px 8px;
+}
+
 .new-chat{
   width:100%;
   border:1px solid var(--border);
@@ -362,7 +373,7 @@ button{cursor:pointer}
   display:none;
   position:fixed;
   inset:0;
-  z-index:19;
+  z-index:15;
   background:#0009;
 }
 
@@ -450,10 +461,6 @@ button{cursor:pointer}
   margin-bottom:6px;
 }
 
-.credential-box input{
-  margin-bottom:12px;
-}
-
 .warning-text{
   color:#fbbf24;
   font-size:11px;
@@ -463,9 +470,7 @@ button{cursor:pointer}
 
 /* ADMIN */
 
-#adminPanel{
-  width:min(94%,700px);
-}
+#adminPanel{width:min(94%,700px)}
 
 .admin-heading{
   display:flex;
@@ -531,15 +536,19 @@ button{cursor:pointer}
 @media(max-width:700px){
   .sidebar{
     position:fixed;
-    z-index:10;
+    z-index:20;
     top:0;
     bottom:0;
     left:-270px;
     transition:left .25s;
+    box-shadow:10px 0 35px #0005;
   }
 
   .sidebar.open{left:0}
+
+  .close-menu{display:block}
   .menu-button{display:block}
+
   .topbar{padding:0 15px}
   .chat-content{padding:25px 16px}
   .composer-wrap{padding:10px 12px 14px}
@@ -550,6 +559,7 @@ button{cursor:pointer}
 @media(max-width:400px){
   .top-status{font-size:10px}
   .admin-stats{grid-template-columns:1fr 1fr}
+  .admin-heading{align-items:flex-start}
 }
 </style>
 </head>
@@ -563,6 +573,7 @@ button{cursor:pointer}
   <div class="brand">
     <div class="brand-icon">O</div>
     <div class="brand-name">OZKAR</div>
+    <button class="close-menu" id="closeMenuButton" aria-label="Menyuni yopish">×</button>
   </div>
 
   <button class="new-chat" id="newChatButton">
@@ -570,7 +581,7 @@ button{cursor:pointer}
   </button>
 
   <button class="new-chat" id="accountDetailsButton">
-    ♙ Hisob ma’lumotlari
+    ♙ Shaxsiy ma’lumotlar
   </button>
 
   <div class="side-label">Suhbatlar tarixi</div>
@@ -587,7 +598,7 @@ button{cursor:pointer}
 
   <header class="topbar">
     <div style="display:flex;align-items:center;gap:12px">
-      <button class="menu-button" id="menuButton">☰</button>
+      <button class="menu-button" id="menuButton" aria-label="Menyuni ochish">☰</button>
       <div class="top-title">OZKAR</div>
     </div>
 
@@ -642,7 +653,7 @@ button{cursor:pointer}
   <h2 class="modal-title">OZKAR hisob</h2>
 
   <p class="modal-description" id="accountDescription">
-    Yangi hisob yaratish uchun ismingizni kiriting.
+    OZKAR'dan foydalanish uchun ismingizni kiriting.
   </p>
 
   <input
@@ -650,24 +661,28 @@ button{cursor:pointer}
     id="accountName"
     placeholder="Ismingiz"
     maxlength="50"
+    autocomplete="name"
   >
 
   <input
     class="admin-input"
     id="accountUserId"
     placeholder="Hisob ID"
+    autocomplete="off"
     style="display:none"
   >
 
   <input
     class="admin-input"
     id="accountSecret"
+    type="password"
     placeholder="Maxfiy kalit"
+    autocomplete="off"
     style="display:none"
   >
 
   <button class="admin-button" id="accountAction">
-    Hisob yaratish
+    Davom etish
   </button>
 
   <button class="admin-secondary" id="accountSwitch">
@@ -679,26 +694,28 @@ button{cursor:pointer}
   <div class="credential-box" id="accountCredentials">
 
     <p style="color:#6ee7b7;margin-bottom:12px">
-      Hisob ma’lumotlaringiz
+      Shaxsiy hisob ma’lumotlaringiz
     </p>
 
     <label>Hisob ID</label>
     <input class="admin-input" id="createdUserId" readonly>
 
     <label>Maxfiy kalit</label>
-    <input class="admin-input" id="createdSecret" readonly>
+    <input class="admin-input" id="createdSecret" type="password" readonly>
 
-    <button class="admin-button" id="copyAccountData">
+    <button class="admin-button" id="showSecretButton">
+      Maxfiy kalitni ko‘rsatish
+    </button>
+
+    <button class="admin-secondary" id="copyAccountData">
       Nusxalash
     </button>
 
     <p class="warning-text">
-      Bu ma’lumotlarni xavfsiz joyga saqlang. Maxfiy kalit yo‘qolsa, hisobga qayta kirish imkoniyati yo‘qolishi mumkin.
+      Hisob ID va maxfiy kalitingizni xavfsiz joyda saqlang.
+      Boshqa qurilmadan hisobingizga kirish uchun ular kerak bo‘ladi.
+      Maxfiy kalitni hech kimga bermang.
     </p>
-
-    <button class="admin-button" id="continueAccount">
-      OZKAR'ni boshlash
-    </button>
 
   </div>
 
@@ -754,12 +771,12 @@ button{cursor:pointer}
   <div class="admin-stats">
 
     <div class="stat-card">
-      <p>Yangi foydalanuvchilar</p>
+      <p>Foydalanuvchilar</p>
       <strong id="totalUsers">0</strong>
     </div>
 
     <div class="stat-card">
-      <p>Yangi xabarlar</p>
+      <p>Xabarlar</p>
       <strong id="totalMessages">0</strong>
     </div>
 
@@ -796,7 +813,6 @@ const chatScroll = $("chatScroll");
 const statusText = $("statusText");
 
 let currentName = localStorage.getItem("ozkarai_name") || "";
-
 let userId = localStorage.getItem("ozkar_user_id") || "";
 let accessToken = localStorage.getItem("ozkar_access_token") || "";
 
@@ -841,6 +857,11 @@ function hideAllModals(){
   $("overlay").style.display = "none";
 }
 
+function closeMobileMenu(){
+  $("sidebar").classList.remove("open");
+  $("overlay").style.display = "none";
+}
+
 /* ACCOUNT */
 
 function showAccount(){
@@ -857,7 +878,7 @@ function setAccountMode(login){
 
   $("accountAction").style.display = "inline-block";
   $("accountAction").textContent =
-    login ? "Hisobga kirish" : "Hisob yaratish";
+    login ? "Hisobga kirish" : "Davom etish";
 
   $("accountSwitch").style.display = "inline-block";
   $("accountSwitch").textContent =
@@ -866,10 +887,14 @@ function setAccountMode(login){
   $("accountDescription").textContent =
     login
       ? "Hisob ID va maxfiy kalitingizni kiriting."
-      : "Yangi hisob yaratish uchun ismingizni kiriting.";
+      : "OZKAR'dan foydalanish uchun ismingizni kiriting.";
 
   $("accountMessage").textContent = "";
   $("accountCredentials").style.display = "none";
+
+  $("accountName").value = "";
+  $("accountUserId").value = "";
+  $("accountSecret").value = "";
 }
 
 $("accountSwitch").addEventListener("click",()=>{
@@ -883,7 +908,13 @@ async function accountRequest(path,data){
     body:JSON.stringify(data)
   });
 
-  const result = await response.json();
+  let result;
+
+  try{
+    result = await response.json();
+  }catch{
+    throw new Error("Serverdan tushunarsiz javob keldi.");
+  }
 
   if(!response.ok){
     throw new Error(result.error || "Hisob bilan ishlashda xato.");
@@ -915,29 +946,27 @@ $("accountAction").addEventListener("click",async()=>{
       const name = $("accountName").value.trim();
 
       if(name.length < 2){
-        throw new Error("Ismingizni kiriting.");
+        throw new Error("Ismingizni kiriting. Kamida 2 ta harf bo‘lsin.");
       }
 
       const result = await accountRequest("/account/create",{
         displayName:name
       });
 
+      if(!result.userId || !result.accessToken){
+        throw new Error("Hisob yaratildi, lekin kirish ma’lumotlari olinmadi.");
+      }
+
       saveAccount(
         result.userId,
         result.accessToken,
-        result.displayName
+        result.displayName || name
       );
 
-      $("createdUserId").value = result.userId;
-      $("createdSecret").value = result.accessToken;
+      $("accountMessage").textContent = "Hisob yaratildi. OZKAR ochilmoqda...";
 
-      $("accountCredentials").style.display = "block";
-      $("accountMessage").textContent =
-        "Hisob muvaffaqiyatli yaratildi. Ma’lumotlarni saqlab oling.";
-
-      $("accountName").style.display = "none";
-      $("accountAction").style.display = "none";
-      $("accountSwitch").style.display = "none";
+      hideAllModals();
+      await startApplication();
 
     }else{
 
@@ -956,7 +985,7 @@ $("accountAction").addEventListener("click",async()=>{
       saveAccount(
         result.userId,
         secret,
-        result.displayName
+        result.displayName || "Foydalanuvchi"
       );
 
       hideAllModals();
@@ -967,6 +996,47 @@ $("accountAction").addEventListener("click",async()=>{
     $("accountMessage").textContent = error.message;
   }finally{
     button.disabled = false;
+  }
+});
+
+/* ACCOUNT DETAILS */
+
+$("accountDetailsButton").addEventListener("click",()=>{
+  if(!userId || !accessToken) return;
+
+  closeMobileMenu();
+  setAccountMode(false);
+
+  $("accountName").style.display = "none";
+  $("accountUserId").style.display = "none";
+  $("accountSecret").style.display = "none";
+
+  $("accountDescription").textContent =
+    "Hisobingizni boshqa qurilmada tiklash uchun quyidagi ma’lumotlarni saqlang.";
+
+  $("createdUserId").value = userId;
+  $("createdSecret").value = accessToken;
+  $("createdSecret").type = "password";
+
+  $("accountCredentials").style.display = "block";
+  $("accountAction").style.display = "none";
+  $("accountSwitch").style.display = "none";
+
+  $("accountMessage").textContent = "";
+  $("showSecretButton").textContent = "Maxfiy kalitni ko‘rsatish";
+
+  showAccount();
+});
+
+$("showSecretButton").addEventListener("click",()=>{
+  const secretInput = $("createdSecret");
+
+  if(secretInput.type === "password"){
+    secretInput.type = "text";
+    $("showSecretButton").textContent = "Maxfiy kalitni yashirish";
+  }else{
+    secretInput.type = "password";
+    $("showSecretButton").textContent = "Maxfiy kalitni ko‘rsatish";
   }
 });
 
@@ -983,33 +1053,6 @@ $("copyAccountData").addEventListener("click",async()=>{
     $("accountMessage").textContent =
       "Nusxalash ishlamadi. Ma’lumotlarni qo‘lda nusxalang.";
   }
-});
-
-$("continueAccount").addEventListener("click",async()=>{
-  hideAllModals();
-  await startApplication();
-});
-
-$("accountDetailsButton").addEventListener("click",()=>{
-  if(!userId || !accessToken) return;
-
-  setAccountMode(false);
-
-  $("accountName").style.display = "none";
-  $("accountUserId").style.display = "none";
-  $("accountSecret").style.display = "none";
-
-  $("accountDescription").textContent =
-    "Hisob ma’lumotlaringiz. Boshqa qurilmada kirish uchun saqlang.";
-
-  $("createdUserId").value = userId;
-  $("createdSecret").value = accessToken;
-
-  $("accountCredentials").style.display = "block";
-  $("accountAction").style.display = "none";
-  $("accountSwitch").style.display = "none";
-
-  showAccount();
 });
 
 /* CHAT DISPLAY */
@@ -1065,7 +1108,13 @@ async function loadCloudChats(){
     }
   });
 
-  const result = await response.json();
+  let result;
+
+  try{
+    result = await response.json();
+  }catch{
+    throw new Error("Suhbatlar serveridan noto‘g‘ri javob keldi.");
+  }
 
   if(!response.ok){
     throw new Error(result.error || "Suhbatlarni yuklab bo‘lmadi.");
@@ -1117,8 +1166,7 @@ function openConversation(conversation){
 
   renderChat();
   updateHistoryList();
-
-  $("sidebar").classList.remove("open");
+  closeMobileMenu();
 }
 
 async function startApplication(){
@@ -1127,7 +1175,7 @@ async function startApplication(){
   try{
     await loadCloudChats();
 
-    // Har safar sayt ochilganda yangi bo‘sh chat.
+    // Sayt ochilganda yangi bo‘sh suhbat ochiladi.
     createConversation();
 
     statusText.textContent = "Tayyor";
@@ -1143,6 +1191,7 @@ async function startApplication(){
 
 function startNewChat(){
   createConversation();
+  closeMobileMenu();
   input.focus();
 }
 
@@ -1190,7 +1239,13 @@ async function sendMessage(){
       })
     });
 
-    const data = await response.json();
+    let data;
+
+    try{
+      data = await response.json();
+    }catch{
+      throw new Error("Serverdan noto‘g‘ri javob keldi.");
+    }
 
     if(!response.ok){
       throw new Error(data.error || "Server xatosi.");
@@ -1251,12 +1306,24 @@ input.addEventListener("input",()=>{
 /* MOBILE MENU */
 
 $("menuButton").addEventListener("click",()=>{
-  $("sidebar").classList.toggle("open");
+  const sidebar = $("sidebar");
+
+  sidebar.classList.toggle("open");
+
+  if(sidebar.classList.contains("open")){
+    showOverlay();
+  }else{
+    $("overlay").style.display = "none";
+  }
 });
+
+$("closeMenuButton").addEventListener("click",closeMobileMenu);
 
 /* ADMIN */
 
 function showAdminLogin(){
+  closeMobileMenu();
+
   $("adminLoginMessage").textContent = "";
   $("adminPassword").value = "";
 
@@ -1285,12 +1352,15 @@ document.addEventListener("keydown",event=>{
 
   if(event.key === "Escape"){
     hideAllModals();
+    closeMobileMenu();
   }
 
 });
 
+/* OVERLAY */
+
 $("overlay").addEventListener("click",()=>{
-  $("sidebar").classList.remove("open");
+  closeMobileMenu();
   hideAllModals();
 });
 
@@ -1477,7 +1547,7 @@ async function loadAdminData(){
     showOverlay();
 
     $("adminMessage").textContent =
-      "Yangi tizim ma’lumotlari yuklandi.";
+      "Tizim ma’lumotlari yuklandi.";
 
   }catch(error){
 
@@ -1533,7 +1603,6 @@ async function initialize(){
 
   setAccountMode(false);
   showAccount();
-
 }
 
 initialize();
