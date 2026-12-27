@@ -29,12 +29,13 @@ body{
   overflow:hidden;
 }
 
-button,input{font:inherit}
+button,input,textarea{font:inherit}
 button{cursor:pointer}
 
 .app{display:flex;height:100dvh;width:100%}
 
 /* SIDEBAR */
+
 .sidebar{
   width:260px;
   flex-shrink:0;
@@ -80,6 +81,7 @@ button{cursor:pointer}
   padding:13px;
   text-align:left;
   transition:.2s;
+  margin-bottom:9px;
 }
 
 .new-chat:hover{
@@ -92,7 +94,7 @@ button{cursor:pointer}
   font-size:11px;
   text-transform:uppercase;
   letter-spacing:1.5px;
-  padding:25px 9px 12px;
+  padding:18px 9px 12px;
 }
 
 .history-list{
@@ -112,9 +114,7 @@ button{cursor:pointer}
   margin-bottom:3px;
 }
 
-.history-entry:hover{
-  background:#17271d;
-}
+.history-entry:hover{background:#17271d}
 
 .history-entry.active{
   background:#172f21;
@@ -130,6 +130,7 @@ button{cursor:pointer}
 }
 
 /* MAIN */
+
 .main{
   flex:1;
   min-width:0;
@@ -228,6 +229,7 @@ button{cursor:pointer}
 }
 
 /* MESSAGES */
+
 .message-row{
   display:flex;
   gap:13px;
@@ -236,14 +238,13 @@ button{cursor:pointer}
   width:100%;
 }
 
-.message-row.ai{
-  justify-content:flex-start;
-}
+.message-row.ai{justify-content:flex-start}
 
 .message-row.user{
   justify-content:flex-end;
   flex-direction:row;
 }
+
 .message-avatar{
   width:32px;
   height:32px;
@@ -289,11 +290,10 @@ button{cursor:pointer}
   border:1px solid #20352a;
 }
 
-.message-body.error{
-  color:#fca5a5;
-}
+.message-body.error{color:#fca5a5}
 
 /* INPUT */
+
 .composer-wrap{
   padding:12px 20px 18px;
   background:linear-gradient(transparent,var(--bg) 20%);
@@ -331,9 +331,7 @@ button{cursor:pointer}
   line-height:1.5;
 }
 
-#userInput::placeholder{
-  color:#829187;
-}
+#userInput::placeholder{color:#829187}
 
 #sendButton{
   width:40px;
@@ -347,14 +345,8 @@ button{cursor:pointer}
   flex-shrink:0;
 }
 
-#sendButton:hover{
-  background:#34d399;
-}
-
-#sendButton:disabled{
-  opacity:.4;
-  cursor:wait;
-}
+#sendButton:hover{background:#34d399}
+#sendButton:disabled{opacity:.4;cursor:wait}
 
 .disclaimer{
   max-width:850px;
@@ -364,32 +356,44 @@ button{cursor:pointer}
   font-size:10px;
 }
 
-/* ADMIN */
-#adminLoginBox,#adminPanel{
+/* MODALS */
+
+.overlay{
   display:none;
   position:fixed;
-  z-index:20;
+  inset:0;
+  z-index:19;
+  background:#0009;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  z-index:30;
   top:50%;
   left:50%;
   transform:translate(-50%,-50%);
-  width:min(92%,650px);
-  max-height:85dvh;
+  width:min(92%,430px);
+  max-height:88dvh;
   overflow:auto;
-  padding:22px;
+  padding:23px;
   border:1px solid #276b4a;
   border-radius:17px;
   background:#101b14;
   box-shadow:0 20px 100px #000b;
 }
 
-#adminLoginBox{
-  width:min(92%,380px);
-}
-
-.admin-title{
+.modal-title{
   font-size:19px;
   color:#6ee7b7;
-  margin-bottom:18px;
+  margin-bottom:12px;
+}
+
+.modal-description{
+  color:#a7c1b0;
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:15px;
 }
 
 .admin-input{
@@ -403,6 +407,8 @@ button{cursor:pointer}
   outline:none;
 }
 
+.admin-input:focus{border-color:var(--green)}
+
 .admin-button{
   border:0;
   border-radius:9px;
@@ -410,6 +416,8 @@ button{cursor:pointer}
   color:white;
   padding:11px 15px;
 }
+
+.admin-button:disabled{opacity:.5;cursor:wait}
 
 .admin-secondary{
   background:#23352a;
@@ -420,10 +428,43 @@ button{cursor:pointer}
   margin-left:5px;
 }
 
-#adminLoginMessage,#adminMessage{
+.modal-message{
   color:#a7c1b0;
   font-size:12px;
   margin-top:12px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.credential-box{
+  display:none;
+  margin-top:16px;
+  padding-top:15px;
+  border-top:1px solid var(--border);
+}
+
+.credential-box label{
+  display:block;
+  color:#a7c1b0;
+  font-size:12px;
+  margin-bottom:6px;
+}
+
+.credential-box input{
+  margin-bottom:12px;
+}
+
+.warning-text{
+  color:#fbbf24;
+  font-size:11px;
+  line-height:1.6;
+  margin:10px 0;
+}
+
+/* ADMIN */
+
+#adminPanel{
+  width:min(94%,700px);
 }
 
 .admin-heading{
@@ -457,9 +498,7 @@ button{cursor:pointer}
   color:#6ee7b7;
 }
 
-.admin-section{
-  margin-top:20px;
-}
+.admin-section{margin-top:20px}
 
 .admin-section h3{
   font-size:14px;
@@ -479,29 +518,16 @@ button{cursor:pointer}
   line-height:1.7;
 }
 
-.admin-item .muted{
-  color:var(--muted);
-}
-
-.admin-item .role{
-  color:#6ee7b7;
-  font-weight:bold;
-}
+.admin-item .muted{color:var(--muted)}
+.admin-item .role{color:#6ee7b7;font-weight:bold}
 
 .admin-empty{
   color:var(--muted);
   font-size:12px;
 }
 
-.overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:19;
-  background:#0009;
-}
-
 /* MOBILE */
+
 @media(max-width:700px){
   .sidebar{
     position:fixed;
@@ -512,51 +538,28 @@ button{cursor:pointer}
     transition:left .25s;
   }
 
-  .sidebar.open{
-    left:0;
-  }
-
-  .menu-button{
-    display:block;
-  }
-
-  .topbar{
-    padding:0 15px;
-  }
-
-  .chat-content{
-    padding:25px 16px;
-  }
-
-  .composer-wrap{
-    padding:10px 12px 14px;
-  }
-
-  .welcome h1{
-    font-size:26px;
-  }
-
-  .message-body{
-    max-width:85%;
-  }
+  .sidebar.open{left:0}
+  .menu-button{display:block}
+  .topbar{padding:0 15px}
+  .chat-content{padding:25px 16px}
+  .composer-wrap{padding:10px 12px 14px}
+  .welcome h1{font-size:26px}
+  .message-body{max-width:85%}
 }
 
 @media(max-width:400px){
-  .top-status{
-    font-size:10px;
-  }
-
-  .admin-stats{
-    grid-template-columns:1fr 1fr;
-  }
+  .top-status{font-size:10px}
+  .admin-stats{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 
 <body>
+
 <div class="app">
 
 <aside class="sidebar" id="sidebar">
+
   <div class="brand">
     <div class="brand-icon">O</div>
     <div class="brand-name">OZKAR</div>
@@ -566,6 +569,10 @@ button{cursor:pointer}
     ＋ Yangi suhbat
   </button>
 
+  <button class="new-chat" id="accountDetailsButton">
+    ♙ Hisob ma’lumotlari
+  </button>
+
   <div class="side-label">Suhbatlar tarixi</div>
   <div class="history-list" id="historyList"></div>
 
@@ -573,9 +580,11 @@ button{cursor:pointer}
     <strong>OZKAR</strong><br>
     Intelligent Assistant
   </div>
+
 </aside>
 
 <main class="main">
+
   <header class="topbar">
     <div style="display:flex;align-items:center;gap:12px">
       <button class="menu-button" id="menuButton">☰</button>
@@ -599,10 +608,12 @@ button{cursor:pointer}
       </div>
 
       <div id="messages"></div>
+
     </div>
   </div>
 
   <div class="composer-wrap">
+
     <div class="composer">
       <textarea
         id="userInput"
@@ -616,15 +627,88 @@ button{cursor:pointer}
     <div class="disclaimer">
       OZKAR ba’zan xato qilishi mumkin. Muhim ma’lumotlarni tekshiring.
     </div>
+
   </div>
+
 </main>
 </div>
 
 <div class="overlay" id="overlay"></div>
 
+<!-- ACCOUNT WINDOW -->
+
+<section class="modal" id="accountBox">
+
+  <h2 class="modal-title">OZKAR hisob</h2>
+
+  <p class="modal-description" id="accountDescription">
+    Yangi hisob yaratish uchun ismingizni kiriting.
+  </p>
+
+  <input
+    class="admin-input"
+    id="accountName"
+    placeholder="Ismingiz"
+    maxlength="50"
+  >
+
+  <input
+    class="admin-input"
+    id="accountUserId"
+    placeholder="Hisob ID"
+    style="display:none"
+  >
+
+  <input
+    class="admin-input"
+    id="accountSecret"
+    placeholder="Maxfiy kalit"
+    style="display:none"
+  >
+
+  <button class="admin-button" id="accountAction">
+    Hisob yaratish
+  </button>
+
+  <button class="admin-secondary" id="accountSwitch">
+    Mavjud hisobga kirish
+  </button>
+
+  <p class="modal-message" id="accountMessage"></p>
+
+  <div class="credential-box" id="accountCredentials">
+
+    <p style="color:#6ee7b7;margin-bottom:12px">
+      Hisob ma’lumotlaringiz
+    </p>
+
+    <label>Hisob ID</label>
+    <input class="admin-input" id="createdUserId" readonly>
+
+    <label>Maxfiy kalit</label>
+    <input class="admin-input" id="createdSecret" readonly>
+
+    <button class="admin-button" id="copyAccountData">
+      Nusxalash
+    </button>
+
+    <p class="warning-text">
+      Bu ma’lumotlarni xavfsiz joyga saqlang. Maxfiy kalit yo‘qolsa, hisobga qayta kirish imkoniyati yo‘qolishi mumkin.
+    </p>
+
+    <button class="admin-button" id="continueAccount">
+      OZKAR'ni boshlash
+    </button>
+
+  </div>
+
+</section>
+
 <!-- ADMIN LOGIN -->
-<section id="adminLoginBox">
-  <h2 class="admin-title">OZKAR — Admin kirish</h2>
+
+<section class="modal" id="adminLoginBox">
+
+  <h2 class="modal-title">OZKAR — Admin kirish</h2>
 
   <input
     class="admin-input"
@@ -641,13 +725,19 @@ button{cursor:pointer}
     Yopish
   </button>
 
-  <p id="adminLoginMessage"></p>
+  <p class="modal-message" id="adminLoginMessage"></p>
+
 </section>
 
 <!-- ADMIN PANEL -->
-<section id="adminPanel">
+
+<section class="modal" id="adminPanel">
+
   <div class="admin-heading">
-    <h2 class="admin-title" style="margin:0">OZKAR ADMIN</h2>
+
+    <h2 class="modal-title" style="margin:0">
+      OZKAR ADMIN
+    </h2>
 
     <div>
       <button class="admin-secondary" id="adminLogout">
@@ -658,35 +748,41 @@ button{cursor:pointer}
         Yopish
       </button>
     </div>
+
   </div>
 
   <div class="admin-stats">
+
     <div class="stat-card">
-      <p>Eski foydalanuvchilar</p>
+      <p>Yangi foydalanuvchilar</p>
       <strong id="totalUsers">0</strong>
     </div>
 
     <div class="stat-card">
-      <p>Eski xabarlar</p>
+      <p>Yangi xabarlar</p>
       <strong id="totalMessages">0</strong>
     </div>
+
   </div>
 
   <div class="admin-section">
-    <h3>Eski tizim foydalanuvchilari</h3>
+    <h3>Foydalanuvchilar</h3>
     <div id="usersList" class="admin-list"></div>
   </div>
 
   <div class="admin-section">
-    <h3>Eski tizim yozishmalari</h3>
+    <h3>Yozishmalar</h3>
     <div id="messagesList" class="admin-list"></div>
   </div>
 
-  <p id="adminMessage"></p>
+  <p class="modal-message" id="adminMessage"></p>
+
 </section>
 
 <script>
 "use strict";
+
+/* CONFIG */
 
 const API_URL = "https://ozkarai.onrender.com";
 
@@ -700,150 +796,224 @@ const chatScroll = $("chatScroll");
 const statusText = $("statusText");
 
 let currentName = localStorage.getItem("ozkarai_name") || "";
+
+let userId = localStorage.getItem("ozkar_user_id") || "";
+let accessToken = localStorage.getItem("ozkar_access_token") || "";
+
 let history = [];
 let conversations = [];
 let activeConversationId = null;
+
 let sending = false;
+let accountLoginMode = false;
+
 let adminToken =
   sessionStorage.getItem("ozkarai_admin_token") || "";
 
-/* TARIX KALITI */
-function getConversationsKey(){
-  return "ozkar_conversations_v1_" +
-    encodeURIComponent(currentName.toLowerCase());
-}
+/* HELPERS */
 
-/* TARIXNI SAQLASH */
-function saveConversations(){
-  try{
-    localStorage.setItem(
-      getConversationsKey(),
-      JSON.stringify(conversations)
-    );
-  }catch(error){
-    console.error("Tarixni saqlashda xato:",error);
-  }
-}
-
-/* TARIXNI YUKLASH */
-function loadConversations(){
-  try{
-    const saved = JSON.parse(
-      localStorage.getItem(getConversationsKey()) || "[]"
-    );
-
-    return Array.isArray(saved) ? saved : [];
-  }catch{
-    return [];
-  }
-}
-
-/* YANGI SUHBAT */
-function createConversation(){
-  activeConversationId = Date.now().toString();
-  history = [];
-
-  renderChat();
-  updateHistoryList();
-}
-
-/* SUHBATNI SAQLASH */
-function saveCurrentConversation(){
-  if(!history.length) return;
-
-  let conversation = conversations.find(
-    c => c.id === activeConversationId
-  );
-
-  if(!conversation){
-    conversation = {
-      id: activeConversationId || Date.now().toString(),
-      title:
-        history.find(x => x.role === "user")?.text ||
-        "Yangi suhbat",
-      messages: [],
-      updatedAt: Date.now()
-    };
-
-    activeConversationId = conversation.id;
-    conversations.unshift(conversation);
+function newUUID(){
+  if(crypto.randomUUID){
+    return crypto.randomUUID();
   }
 
-  conversation.messages = history.slice(-40);
-
-  conversation.title =
-    history.find(x => x.role === "user")?.text ||
-    "Yangi suhbat";
-
-  conversation.updatedAt = Date.now();
-
-  conversations.sort(
-    (a,b) => b.updatedAt - a.updatedAt
-  );
-
-  conversations = conversations.slice(0,50);
-
-  saveConversations();
-  updateHistoryList();
-}
-
-/* SUHBATNI OCHISH */
-function openConversation(id){
-  const conversation = conversations.find(
-    c => c.id === id
-  );
-
-  if(!conversation) return;
-
-  activeConversationId = id;
-  history = conversation.messages || [];
-
-  renderChat();
-  updateHistoryList();
-
-  $("sidebar").classList.remove("open");
-}
-
-/* TARIX RO'YXATI */
-function updateHistoryList(){
-  const list = $("historyList");
-  list.replaceChildren();
-
-  conversations.forEach(conversation => {
-    const entry = document.createElement("div");
-
-    entry.className = "history-entry";
-
-    if(conversation.id === activeConversationId){
-      entry.classList.add("active");
-    }
-
-    entry.textContent =
-      conversation.title || "Yangi suhbat";
-
-    entry.title =
-      conversation.title || "Yangi suhbat";
-
-    entry.addEventListener("click",()=>{
-      openConversation(conversation.id);
-    });
-
-    list.appendChild(entry);
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{
+    const r = Math.random()*16|0;
+    return (c==="x"?r:(r&3|8)).toString(16);
   });
 }
 
-/* YANGI CHAT TUGMASI */
-function startNewChat(){
-  createConversation();
-  input.focus();
+function authHeaders(){
+  return {
+    "Content-Type":"application/json",
+    "Authorization":"Bearer " + accessToken
+  };
 }
 
-$("newChatButton").addEventListener(
-  "click",
-  startNewChat
-);
+function showOverlay(){
+  $("overlay").style.display = "block";
+}
 
-/* XABAR QO'SHISH */
+function hideAllModals(){
+  $("accountBox").style.display = "none";
+  $("adminLoginBox").style.display = "none";
+  $("adminPanel").style.display = "none";
+  $("overlay").style.display = "none";
+}
+
+/* ACCOUNT */
+
+function showAccount(){
+  $("accountBox").style.display = "block";
+  showOverlay();
+}
+
+function setAccountMode(login){
+  accountLoginMode = login;
+
+  $("accountName").style.display = login ? "none" : "block";
+  $("accountUserId").style.display = login ? "block" : "none";
+  $("accountSecret").style.display = login ? "block" : "none";
+
+  $("accountAction").style.display = "inline-block";
+  $("accountAction").textContent =
+    login ? "Hisobga kirish" : "Hisob yaratish";
+
+  $("accountSwitch").style.display = "inline-block";
+  $("accountSwitch").textContent =
+    login ? "Yangi hisob yaratish" : "Mavjud hisobga kirish";
+
+  $("accountDescription").textContent =
+    login
+      ? "Hisob ID va maxfiy kalitingizni kiriting."
+      : "Yangi hisob yaratish uchun ismingizni kiriting.";
+
+  $("accountMessage").textContent = "";
+  $("accountCredentials").style.display = "none";
+}
+
+$("accountSwitch").addEventListener("click",()=>{
+  setAccountMode(!accountLoginMode);
+});
+
+async function accountRequest(path,data){
+  const response = await fetch(API_URL + path,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  });
+
+  const result = await response.json();
+
+  if(!response.ok){
+    throw new Error(result.error || "Hisob bilan ishlashda xato.");
+  }
+
+  return result;
+}
+
+function saveAccount(id,token,name){
+  userId = id;
+  accessToken = token;
+  currentName = name;
+
+  localStorage.setItem("ozkar_user_id",id);
+  localStorage.setItem("ozkar_access_token",token);
+  localStorage.setItem("ozkarai_name",name);
+}
+
+$("accountAction").addEventListener("click",async()=>{
+  const button = $("accountAction");
+
+  button.disabled = true;
+  $("accountMessage").textContent = "Tekshirilmoqda...";
+
+  try{
+
+    if(!accountLoginMode){
+
+      const name = $("accountName").value.trim();
+
+      if(name.length < 2){
+        throw new Error("Ismingizni kiriting.");
+      }
+
+      const result = await accountRequest("/account/create",{
+        displayName:name
+      });
+
+      saveAccount(
+        result.userId,
+        result.accessToken,
+        result.displayName
+      );
+
+      $("createdUserId").value = result.userId;
+      $("createdSecret").value = result.accessToken;
+
+      $("accountCredentials").style.display = "block";
+      $("accountMessage").textContent =
+        "Hisob muvaffaqiyatli yaratildi. Ma’lumotlarni saqlab oling.";
+
+      $("accountName").style.display = "none";
+      $("accountAction").style.display = "none";
+      $("accountSwitch").style.display = "none";
+
+    }else{
+
+      const id = $("accountUserId").value.trim();
+      const secret = $("accountSecret").value.trim();
+
+      if(!id || !secret){
+        throw new Error("Hisob ID va maxfiy kalitni kiriting.");
+      }
+
+      const result = await accountRequest("/account/login",{
+        userId:id,
+        accessToken:secret
+      });
+
+      saveAccount(
+        result.userId,
+        secret,
+        result.displayName
+      );
+
+      hideAllModals();
+      await startApplication();
+    }
+
+  }catch(error){
+    $("accountMessage").textContent = error.message;
+  }finally{
+    button.disabled = false;
+  }
+});
+
+$("copyAccountData").addEventListener("click",async()=>{
+  const text =
+    "OZKAR hisob ID: " + $("createdUserId").value +
+    "\nMaxfiy kalit: " + $("createdSecret").value;
+
+  try{
+    await navigator.clipboard.writeText(text);
+    $("accountMessage").textContent =
+      "Hisob ma’lumotlari nusxalandi.";
+  }catch{
+    $("accountMessage").textContent =
+      "Nusxalash ishlamadi. Ma’lumotlarni qo‘lda nusxalang.";
+  }
+});
+
+$("continueAccount").addEventListener("click",async()=>{
+  hideAllModals();
+  await startApplication();
+});
+
+$("accountDetailsButton").addEventListener("click",()=>{
+  if(!userId || !accessToken) return;
+
+  setAccountMode(false);
+
+  $("accountName").style.display = "none";
+  $("accountUserId").style.display = "none";
+  $("accountSecret").style.display = "none";
+
+  $("accountDescription").textContent =
+    "Hisob ma’lumotlaringiz. Boshqa qurilmada kirish uchun saqlang.";
+
+  $("createdUserId").value = userId;
+  $("createdSecret").value = accessToken;
+
+  $("accountCredentials").style.display = "block";
+  $("accountAction").style.display = "none";
+  $("accountSwitch").style.display = "none";
+
+  showAccount();
+});
+
+/* CHAT DISPLAY */
+
 function addMessage(text,role,isError=false){
   welcome.style.display = "none";
 
@@ -852,15 +1022,10 @@ function addMessage(text,role,isError=false){
 
   const avatar = document.createElement("div");
   avatar.className = "message-avatar";
-
-  avatar.textContent =
-    role === "user" ? "S" : "O";
+  avatar.textContent = role === "user" ? "S" : "O";
 
   const body = document.createElement("div");
-
-  body.className =
-    "message-body" + (isError ? " error" : "");
-
+  body.className = "message-body" + (isError ? " error" : "");
   body.textContent = text;
 
   row.append(avatar,body);
@@ -871,7 +1036,6 @@ function addMessage(text,role,isError=false){
   return body;
 }
 
-/* CHATNI CHIZISH */
 function renderChat(){
   messages.replaceChildren();
 
@@ -892,97 +1056,121 @@ function renderChat(){
   chatScroll.scrollTop = chatScroll.scrollHeight;
 }
 
-/* ESKI TARIXNI KO'CHIRISH */
-function migrateOldHistory(){
-  if(conversations.length > 0) return;
+/* CLOUD CHAT HISTORY */
 
-  const oldKeys = [
-    "ozkar_history_v1_" +
-      encodeURIComponent(currentName.toLowerCase()),
-
-    "ozkarai_history_v1_" +
-      encodeURIComponent(currentName.toLowerCase())
-  ];
-
-  for(const key of oldKeys){
-    try{
-      const oldHistory = JSON.parse(
-        localStorage.getItem(key) || "[]"
-      );
-
-      if(Array.isArray(oldHistory) && oldHistory.length){
-        conversations.push({
-          id: Date.now().toString(),
-          title:
-            oldHistory.find(x => x.role === "user")?.text ||
-            "Eski suhbat",
-          messages: oldHistory,
-          updatedAt: Date.now()
-        });
-
-        saveConversations();
-        break;
-      }
-    }catch(error){
-      console.error("Eski tarixni ko'chirishda xato:",error);
+async function loadCloudChats(){
+  const response = await fetch(API_URL + "/account/chats",{
+    headers:{
+      "Authorization":"Bearer " + accessToken
     }
+  });
+
+  const result = await response.json();
+
+  if(!response.ok){
+    throw new Error(result.error || "Suhbatlarni yuklab bo‘lmadi.");
+  }
+
+  conversations = result.chats || [];
+  updateHistoryList();
+}
+
+function updateHistoryList(){
+  const list = $("historyList");
+  list.replaceChildren();
+
+  conversations.forEach(conversation=>{
+    const entry = document.createElement("div");
+
+    entry.className = "history-entry";
+
+    if(conversation.chatId === activeConversationId){
+      entry.classList.add("active");
+    }
+
+    entry.textContent = conversation.title || "Yangi suhbat";
+    entry.title = conversation.title || "Yangi suhbat";
+
+    entry.addEventListener("click",()=>{
+      openConversation(conversation);
+    });
+
+    list.appendChild(entry);
+  });
+}
+
+function createConversation(){
+  activeConversationId = newUUID();
+  history = [];
+
+  renderChat();
+  updateHistoryList();
+}
+
+function openConversation(conversation){
+  activeConversationId = conversation.chatId;
+
+  history = (conversation.messages || []).map(item=>({
+    role:item.role === "assistant" ? "model" : "user",
+    text:item.content
+  }));
+
+  renderChat();
+  updateHistoryList();
+
+  $("sidebar").classList.remove("open");
+}
+
+async function startApplication(){
+  statusText.textContent = "Suhbatlar yuklanmoqda...";
+
+  try{
+    await loadCloudChats();
+
+    // Har safar sayt ochilganda yangi bo‘sh chat.
+    createConversation();
+
+    statusText.textContent = "Tayyor";
+
+  }catch(error){
+    console.error(error);
+    statusText.textContent = "Ulanishda muammo";
+    alert(error.message);
   }
 }
 
-/* SAYTNI ISHGA TUSHIRISH */
-function initialize(){
-  if(!currentName || currentName.trim().length < 2){
-    const name = prompt(
-      "OZKAR'ga xush kelibsiz! Ismingizni kiriting:"
-    );
+/* NEW CHAT */
 
-    if(!name || name.trim().length < 2){
-      document.body.innerHTML =
-        "<p style='color:white;padding:30px'>Saytdan foydalanish uchun sahifani qayta ochib, ismingizni kiriting.</p>";
-      return;
-    }
-
-    currentName = name.trim();
-
-    localStorage.setItem(
-      "ozkarai_name",
-      currentName
-    );
-  }
-
-  conversations = loadConversations();
-
-  migrateOldHistory();
-
-  // Sayt har ochilganda yangi chat
+function startNewChat(){
   createConversation();
+  input.focus();
 }
 
-initialize();
+$("newChatButton").addEventListener("click",startNewChat);
 
-/* XABAR YUBORISH */
+/* SEND MESSAGE */
+
 async function sendMessage(){
   const message = input.value.trim();
 
-  if(!message || sending || !currentName) return;
+  if(!message || sending || !accessToken) return;
+
+  if(!activeConversationId){
+    createConversation();
+  }
 
   sending = true;
 
   input.value = "";
   input.style.height = "auto";
-
   sendButton.disabled = true;
 
-  // Foydalanuvchi xabari
   addMessage(message,"user");
 
   history.push({
     role:"user",
     text:message
   });
-
-  // Foydalanuvchi xabarini ham darhol saqlash
-  saveCurrentConversation();
 
   const answerBox = addMessage(
     "Javob tayyorlanmoqda...",
@@ -991,36 +1179,21 @@ async function sendMessage(){
 
   statusText.textContent = "OZKAR javob bermoqda...";
 
-  const previousHistory = history.slice(-20);
-
   try{
+
     const response = await fetch(API_URL + "/chat",{
       method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
+      headers:authHeaders(),
       body:JSON.stringify({
         message,
-        name:currentName,
-        language:"auto",
-        history:previousHistory.slice(0,-1)
+        chatId:activeConversationId
       })
     });
 
-    let data;
-
-    try{
-      data = await response.json();
-    }catch{
-      throw new Error(
-        "Serverdan noto‘g‘ri javob keldi."
-      );
-    }
+    const data = await response.json();
 
     if(!response.ok){
-      throw new Error(
-        data.error || "Server xatosi: " + response.status
-      );
+      throw new Error(data.error || "Server xatosi.");
     }
 
     if(!data.answer){
@@ -1034,34 +1207,33 @@ async function sendMessage(){
       text:data.answer
     });
 
-    history = history.slice(-40);
+    history = history.slice(-200);
 
-    saveCurrentConversation();
+    await loadCloudChats();
+
+    updateHistoryList();
 
     statusText.textContent = "Tayyor";
 
   }catch(error){
-    answerBox.textContent =
-      "Xatolik: " + error.message;
 
+    answerBox.textContent = "Xatolik: " + error.message;
     answerBox.classList.add("error");
 
-    statusText.textContent =
-      "Ulanishda muammo";
+    statusText.textContent = "Ulanishda muammo";
 
     console.error(error);
 
   }finally{
+
     sending = false;
     sendButton.disabled = false;
     input.focus();
+
   }
 }
 
-sendButton.addEventListener(
-  "click",
-  sendMessage
-);
+sendButton.addEventListener("click",sendMessage);
 
 input.addEventListener("keydown",event=>{
   if(event.key === "Enter" && !event.shiftKey){
@@ -1072,23 +1244,24 @@ input.addEventListener("keydown",event=>{
 
 input.addEventListener("input",()=>{
   input.style.height = "auto";
-
   input.style.height =
     Math.min(input.scrollHeight,150) + "px";
 });
 
-/* MOBIL MENYU */
+/* MOBILE MENU */
+
 $("menuButton").addEventListener("click",()=>{
   $("sidebar").classList.toggle("open");
 });
 
-/* ADMIN OYNASI */
+/* ADMIN */
+
 function showAdminLogin(){
   $("adminLoginMessage").textContent = "";
   $("adminPassword").value = "";
 
   $("adminLoginBox").style.display = "block";
-  $("overlay").style.display = "block";
+  showOverlay();
 
   $("adminPassword").focus();
 }
@@ -1099,13 +1272,8 @@ function closeAdminWindows(){
   $("overlay").style.display = "none";
 }
 
-$("overlay").addEventListener("click",()=>{
-  $("sidebar").classList.remove("open");
-  closeAdminWindows();
-});
-
-/* ADMIN: CTRL + SHIFT + A */
 document.addEventListener("keydown",event=>{
+
   if(
     event.ctrlKey &&
     event.shiftKey &&
@@ -1116,97 +1284,85 @@ document.addEventListener("keydown",event=>{
   }
 
   if(event.key === "Escape"){
-    closeAdminWindows();
+    hideAllModals();
   }
+
+});
+
+$("overlay").addEventListener("click",()=>{
+  $("sidebar").classList.remove("open");
+  hideAllModals();
 });
 
 /* ADMIN LOGIN */
-$("adminLoginButton").addEventListener(
-  "click",
-  async()=>{
-    const password = $("adminPassword").value;
 
-    if(!password){
-      $("adminLoginMessage").textContent =
-        "Parolni kiriting.";
-      return;
-    }
+$("adminLoginButton").addEventListener("click",async()=>{
 
-    $("adminLoginButton").disabled = true;
+  const password = $("adminPassword").value;
 
-    $("adminLoginMessage").textContent =
-      "Tekshirilmoqda...";
-
-    try{
-      const response = await fetch(
-        API_URL + "/admin/login",
-        {
-          method:"POST",
-          headers:{
-            "Content-Type":"application/json"
-          },
-          body:JSON.stringify({password})
-        }
-      );
-
-      const result = await response.json();
-
-      if(!response.ok || !result.token){
-        throw new Error(
-          result.error || "Parol noto‘g‘ri."
-        );
-      }
-
-      adminToken = result.token;
-
-      sessionStorage.setItem(
-        "ozkarai_admin_token",
-        adminToken
-      );
-
-      $("adminPassword").value = "";
-
-      $("adminLoginBox").style.display = "none";
-
-      await loadAdminData();
-
-    }catch(error){
-      $("adminLoginMessage").textContent =
-        error.message;
-
-    }finally{
-      $("adminLoginButton").disabled = false;
-    }
+  if(!password){
+    $("adminLoginMessage").textContent = "Parolni kiriting.";
+    return;
   }
-);
 
-$("adminPassword").addEventListener(
-  "keydown",
-  event=>{
-    if(event.key === "Enter"){
-      $("adminLoginButton").click();
+  $("adminLoginButton").disabled = true;
+  $("adminLoginMessage").textContent = "Tekshirilmoqda...";
+
+  try{
+
+    const response = await fetch(API_URL + "/admin/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({password})
+    });
+
+    const result = await response.json();
+
+    if(!response.ok || !result.token){
+      throw new Error(result.error || "Parol noto‘g‘ri.");
     }
+
+    adminToken = result.token;
+
+    sessionStorage.setItem(
+      "ozkarai_admin_token",
+      adminToken
+    );
+
+    $("adminPassword").value = "";
+    $("adminLoginBox").style.display = "none";
+
+    await loadAdminData();
+
+  }catch(error){
+
+    $("adminLoginMessage").textContent = error.message;
+
+  }finally{
+
+    $("adminLoginButton").disabled = false;
+
   }
-);
 
-$("cancelAdminLogin").addEventListener(
-  "click",
-  closeAdminWindows
-);
+});
 
-$("closeAdmin").addEventListener(
-  "click",
-  closeAdminWindows
-);
+$("adminPassword").addEventListener("keydown",event=>{
+  if(event.key === "Enter"){
+    $("adminLoginButton").click();
+  }
+});
 
-/* ADMIN MA'LUMOTLARI */
+$("cancelAdminLogin").addEventListener("click",closeAdminWindows);
+$("closeAdmin").addEventListener("click",closeAdminWindows);
+
+/* ADMIN DISPLAY */
+
 function adminItem(container,lines){
   const item = document.createElement("div");
   item.className = "admin-item";
 
   lines.forEach(line=>{
     const p = document.createElement("p");
-
     p.textContent = line.text;
 
     if(line.className){
@@ -1219,70 +1375,59 @@ function adminItem(container,lines){
   container.appendChild(item);
 }
 
+/* LOAD ADMIN DATA */
+
 async function loadAdminData(){
+
   const usersList = $("usersList");
   const messagesList = $("messagesList");
-  const message = $("adminMessage");
 
   usersList.replaceChildren();
   messagesList.replaceChildren();
 
-  message.textContent =
+  $("adminMessage").textContent =
     "Ma’lumotlar yuklanmoqda...";
 
   try{
-    const response = await fetch(
-      API_URL + "/admin/data",
-      {
-        headers:{
-          "Authorization":"Bearer " + adminToken
-        }
+
+    const response = await fetch(API_URL + "/admin/data",{
+      headers:{
+        "Authorization":"Bearer " + adminToken
       }
-    );
+    });
 
     const result = await response.json();
 
-    if(
-      response.status === 401 ||
-      response.status === 403
-    ){
-      adminToken = "";
-
-      sessionStorage.removeItem(
-        "ozkarai_admin_token"
-      );
-
-      throw new Error(
-        "Admin sessiyasi tugagan. Qayta kiring."
-      );
-    }
-
     if(!response.ok){
-      throw new Error(
-        result.error || "Ma’lumotlarni olishda xato."
-      );
+
+      if(response.status === 401){
+        adminToken = "";
+        sessionStorage.removeItem("ozkarai_admin_token");
+      }
+
+      throw new Error(result.error || "Admin ma’lumotlarini olib bo‘lmadi.");
     }
 
     const users = result.users || [];
     const msgs = result.messages || [];
 
-    $("totalUsers").textContent =
-      result.statistics?.totalUsers ?? users.length;
-
-    $("totalMessages").textContent =
-      result.statistics?.totalMessages ?? msgs.length;
+    $("totalUsers").textContent = users.length;
+    $("totalMessages").textContent = msgs.length;
 
     if(!users.length){
-      usersList.textContent =
-        "Eski tizimda foydalanuvchilar topilmadi.";
+
+      usersList.textContent = "Hozircha foydalanuvchilar yo‘q.";
+
     }else{
+
       users.forEach(user=>{
+
         adminItem(usersList,[
           {
-            text:user.email || "Email mavjud emas"
+            text:user.display_name || "Nomsiz foydalanuvchi"
           },
           {
-            text:"ID: " + (user.id || ""),
+            text:"ID: " + user.id,
             className:"muted"
           },
           {
@@ -1291,57 +1436,108 @@ async function loadAdminData(){
             className:"muted"
           }
         ]);
+
       });
+
     }
 
     if(!msgs.length){
-      messagesList.textContent =
-        "Eski tizimda xabarlar topilmadi.";
+
+      messagesList.textContent = "Hozircha yozishmalar yo‘q.";
+
     }else{
+
       msgs.forEach(item=>{
+
         adminItem(messagesList,[
           {
-            text:
-              item.role === "user"
-                ? "Foydalanuvchi"
-                : "OZKAR",
+            text:item.role === "user"
+              ? "Foydalanuvchi"
+              : "OZKAR",
             className:"role"
           },
           {
             text:item.content || ""
           },
           {
+            text:"Foydalanuvchi ID: " + item.user_id,
+            className:"muted"
+          },
+          {
             text:item.created_at || "",
             className:"muted"
           }
         ]);
+
       });
+
     }
 
     $("adminPanel").style.display = "block";
-    $("overlay").style.display = "block";
+    showOverlay();
 
-    message.textContent =
-      "Eski tizim ma’lumotlari yuklandi.";
+    $("adminMessage").textContent =
+      "Yangi tizim ma’lumotlari yuklandi.";
 
   }catch(error){
-    message.textContent = error.message;
 
     $("adminPanel").style.display = "block";
-    $("overlay").style.display = "block";
+    showOverlay();
+
+    $("adminMessage").textContent = error.message;
+
   }
+
 }
 
-/* ADMIN SESSIYASIDAN CHIQISH */
+/* ADMIN LOGOUT */
+
 $("adminLogout").addEventListener("click",()=>{
   adminToken = "";
 
-  sessionStorage.removeItem(
-    "ozkarai_admin_token"
-  );
+  sessionStorage.removeItem("ozkarai_admin_token");
 
   closeAdminWindows();
 });
+
+/* INITIALIZE */
+
+async function initialize(){
+
+  if(userId && accessToken){
+
+    try{
+
+      const response = await fetch(API_URL + "/account/chats",{
+        headers:{
+          "Authorization":"Bearer " + accessToken
+        }
+      });
+
+      if(response.ok){
+        await startApplication();
+        return;
+      }
+
+    }catch(error){
+      console.error(error);
+    }
+
+    localStorage.removeItem("ozkar_user_id");
+    localStorage.removeItem("ozkar_access_token");
+
+    userId = "";
+    accessToken = "";
+
+  }
+
+  setAccountMode(false);
+  showAccount();
+
+}
+
+initialize();
+
 </script>
 
 </body>
