@@ -18,7 +18,9 @@
   --muted:#8b9b91;
   --border:#20352a;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
   background:var(--bg);
   color:var(--text);
@@ -26,8 +28,10 @@ body{
   height:100dvh;
   overflow:hidden;
 }
+
 button,input{font:inherit}
 button{cursor:pointer}
+
 .app{display:flex;height:100dvh;width:100%}
 
 /* SIDEBAR */
@@ -40,22 +44,33 @@ button{cursor:pointer}
   flex-direction:column;
   padding:20px 14px;
 }
+
 .brand{
   display:flex;
   align-items:center;
   gap:11px;
   padding:5px 8px 25px;
 }
+
 .brand-icon{
-  width:38px;height:38px;
+  width:38px;
+  height:38px;
   border-radius:12px;
   background:linear-gradient(145deg,#10b981,#065f46);
-  display:grid;place-items:center;
-  font-size:20px;font-weight:900;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  font-weight:900;
   color:white;
   box-shadow:0 0 22px #10b98130;
 }
-.brand-name{font-size:22px;font-weight:800;letter-spacing:2px}
+
+.brand-name{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
 .new-chat{
   width:100%;
   border:1px solid var(--border);
@@ -66,7 +81,12 @@ button{cursor:pointer}
   text-align:left;
   transition:.2s;
 }
-.new-chat:hover{background:#1a3425;border-color:var(--green)}
+
+.new-chat:hover{
+  background:#1a3425;
+  border-color:var(--green);
+}
+
 .side-label{
   color:var(--muted);
   font-size:11px;
@@ -74,7 +94,12 @@ button{cursor:pointer}
   letter-spacing:1.5px;
   padding:25px 9px 12px;
 }
-.history-list{flex:1;overflow-y:auto}
+
+.history-list{
+  flex:1;
+  overflow-y:auto;
+}
+
 .history-entry{
   padding:11px 12px;
   border-radius:9px;
@@ -84,8 +109,18 @@ button{cursor:pointer}
   white-space:nowrap;
   text-overflow:ellipsis;
   cursor:pointer;
+  margin-bottom:3px;
 }
-.history-entry:hover{background:#17271d}
+
+.history-entry:hover{
+  background:#17271d;
+}
+
+.history-entry.active{
+  background:#172f21;
+  color:#6ee7b7;
+}
+
 .sidebar-bottom{
   border-top:1px solid var(--border);
   padding:15px 7px 0;
@@ -101,6 +136,7 @@ button{cursor:pointer}
   display:flex;
   flex-direction:column;
 }
+
 .topbar{
   height:65px;
   flex-shrink:0;
@@ -110,31 +146,50 @@ button{cursor:pointer}
   justify-content:space-between;
   padding:0 25px;
 }
-.top-title{font-size:15px;font-weight:600}
-.top-status{
-  display:flex;align-items:center;gap:8px;
-  color:var(--muted);font-size:12px;
+
+.top-title{
+  font-size:15px;
+  font-weight:600;
 }
+
+.top-status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:12px;
+}
+
 .status-dot{
-  width:8px;height:8px;border-radius:50%;
+  width:8px;
+  height:8px;
+  border-radius:50%;
   background:#10b981;
   box-shadow:0 0 10px #10b981;
 }
+
 .menu-button{
-  display:none;background:none;border:0;color:white;
-  font-size:22px;padding:5px;
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:22px;
+  padding:5px;
 }
+
 .chat-scroll{
   flex:1;
   overflow-y:auto;
   scroll-behavior:smooth;
 }
+
 .chat-content{
   width:100%;
   max-width:850px;
   margin:auto;
   padding:35px 25px 25px;
 }
+
 .welcome{
   min-height:50vh;
   display:flex;
@@ -144,17 +199,33 @@ button{cursor:pointer}
   text-align:center;
   gap:13px;
 }
+
 .welcome-mark{
-  width:65px;height:65px;
+  width:65px;
+  height:65px;
   border-radius:21px;
-  display:grid;place-items:center;
-  font-size:30px;font-weight:900;
+  display:grid;
+  place-items:center;
+  font-size:30px;
+  font-weight:900;
   background:linear-gradient(145deg,#10b981,#064e3b);
   box-shadow:0 0 45px #10b98125;
 }
-.welcome h1{font-size:30px;letter-spacing:2px}
-.welcome p{font-size:14px;color:var(--muted)}
-.welcome small{color:#6e8878;font-size:12px}
+
+.welcome h1{
+  font-size:30px;
+  letter-spacing:2px;
+}
+
+.welcome p{
+  font-size:14px;
+  color:var(--muted);
+}
+
+.welcome small{
+  color:#6e8878;
+  font-size:12px;
+}
 
 /* MESSAGES */
 .message-row{
@@ -162,36 +233,73 @@ button{cursor:pointer}
   gap:13px;
   margin-bottom:27px;
   align-items:flex-start;
+  width:100%;
 }
+
+.message-row.ai{
+  justify-content:flex-start;
+}
+
+.message-row.user{
+  justify-content:flex-end;
+  flex-direction:row-reverse;
+}
+
 .message-avatar{
-  width:32px;height:32px;flex-shrink:0;
+  width:32px;
+  height:32px;
+  flex-shrink:0;
   border-radius:11px;
-  display:grid;place-items:center;
-  font-size:12px;font-weight:bold;
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:bold;
 }
+
 .message-row.ai .message-avatar{
-  background:#064e3b;color:#6ee7b7;
+  background:#064e3b;
+  color:#6ee7b7;
 }
+
 .message-row.user .message-avatar{
-  background:#24342a;color:#d1fae5;
+  background:#24342a;
+  color:#d1fae5;
 }
+
 .message-body{
-  flex:1;min-width:0;
-  padding-top:5px;
+  flex:0 1 auto;
+  max-width:80%;
+  min-width:0;
+  padding:10px 15px;
+  border-radius:14px;
   font-size:15px;
   line-height:1.8;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
-.message-row.user .message-body{color:#d8e8dd}
-.message-row.ai .message-body{color:#f0fdf4}
-.message-body.error{color:#fca5a5}
+
+.message-row.user .message-body{
+  background:#123d2b;
+  color:#d8e8dd;
+  border:1px solid #236044;
+}
+
+.message-row.ai .message-body{
+  background:#111c16;
+  color:#f0fdf4;
+  border:1px solid #20352a;
+}
+
+.message-body.error{
+  color:#fca5a5;
+}
 
 /* INPUT */
 .composer-wrap{
   padding:12px 20px 18px;
   background:linear-gradient(transparent,var(--bg) 20%);
 }
+
 .composer{
   max-width:850px;
   margin:auto;
@@ -204,32 +312,51 @@ button{cursor:pointer}
   padding:10px 11px 10px 17px;
   transition:.2s;
 }
+
 .composer:focus-within{
   border-color:#10b981;
   box-shadow:0 0 0 3px #10b98112;
 }
+
 #userInput{
-  flex:1;min-width:0;
+  flex:1;
+  min-width:0;
   max-height:150px;
   resize:none;
   background:transparent;
   color:white;
-  border:0;outline:0;
+  border:0;
+  outline:0;
   padding:8px 0;
   font-size:15px;
   line-height:1.5;
 }
-#userInput::placeholder{color:#829187}
+
+#userInput::placeholder{
+  color:#829187;
+}
+
 #sendButton{
-  width:40px;height:40px;
-  border:0;border-radius:12px;
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:12px;
   background:var(--green);
   color:#042016;
-  font-size:21px;font-weight:bold;
+  font-size:21px;
+  font-weight:bold;
   flex-shrink:0;
 }
-#sendButton:hover{background:#34d399}
-#sendButton:disabled{opacity:.4;cursor:wait}
+
+#sendButton:hover{
+  background:#34d399;
+}
+
+#sendButton:disabled{
+  opacity:.4;
+  cursor:wait;
+}
+
 .disclaimer{
   max-width:850px;
   margin:9px auto 0;
@@ -243,7 +370,8 @@ button{cursor:pointer}
   display:none;
   position:fixed;
   z-index:20;
-  top:50%;left:50%;
+  top:50%;
+  left:50%;
   transform:translate(-50%,-50%);
   width:min(92%,650px);
   max-height:85dvh;
@@ -254,12 +382,17 @@ button{cursor:pointer}
   background:#101b14;
   box-shadow:0 20px 100px #000b;
 }
-#adminLoginBox{width:min(92%,380px)}
+
+#adminLoginBox{
+  width:min(92%,380px);
+}
+
 .admin-title{
   font-size:19px;
   color:#6ee7b7;
   margin-bottom:18px;
 }
+
 .admin-input{
   width:100%;
   background:#080f0b;
@@ -270,64 +403,153 @@ button{cursor:pointer}
   margin-bottom:12px;
   outline:none;
 }
+
 .admin-button{
-  border:0;border-radius:9px;
-  background:#059669;color:white;
+  border:0;
+  border-radius:9px;
+  background:#059669;
+  color:white;
   padding:11px 15px;
 }
+
 .admin-secondary{
-  background:#23352a;color:white;
+  background:#23352a;
+  color:white;
   border:1px solid #365340;
   border-radius:9px;
   padding:11px 15px;
   margin-left:5px;
 }
+
 #adminLoginMessage,#adminMessage{
-  color:#a7c1b0;font-size:12px;
+  color:#a7c1b0;
+  font-size:12px;
   margin-top:12px;
 }
+
 .admin-heading{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;margin-bottom:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
 }
+
 .admin-stats{
-  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
+
 .stat-card,.admin-item{
-  background:#17251c;border:1px solid var(--border);
-  border-radius:10px;padding:14px;
+  background:#17251c;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
 }
-.stat-card p{color:var(--muted);font-size:12px}
-.stat-card strong{font-size:25px;color:#6ee7b7}
-.admin-section{margin-top:20px}
-.admin-section h3{font-size:14px;color:#6ee7b7;margin-bottom:10px}
-.admin-list{display:flex;flex-direction:column;gap:8px}
-.admin-item{overflow-wrap:anywhere;font-size:12px;line-height:1.7}
-.admin-item .muted{color:var(--muted)}
-.admin-item .role{color:#6ee7b7;font-weight:bold}
-.admin-empty{color:var(--muted);font-size:12px}
+
+.stat-card p{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.stat-card strong{
+  font-size:25px;
+  color:#6ee7b7;
+}
+
+.admin-section{
+  margin-top:20px;
+}
+
+.admin-section h3{
+  font-size:14px;
+  color:#6ee7b7;
+  margin-bottom:10px;
+}
+
+.admin-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.admin-item{
+  overflow-wrap:anywhere;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.admin-item .muted{
+  color:var(--muted);
+}
+
+.admin-item .role{
+  color:#6ee7b7;
+  font-weight:bold;
+}
+
+.admin-empty{
+  color:var(--muted);
+  font-size:12px;
+}
+
 .overlay{
-  display:none;position:fixed;inset:0;
-  z-index:19;background:#0009;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:19;
+  background:#0009;
 }
 
 /* MOBILE */
 @media(max-width:700px){
   .sidebar{
-    position:fixed;z-index:10;
-    top:0;bottom:0;left:-270px;
+    position:fixed;
+    z-index:10;
+    top:0;
+    bottom:0;
+    left:-270px;
     transition:left .25s;
   }
-  .sidebar.open{left:0}
-  .menu-button{display:block}
-  .topbar{padding:0 15px}
-  .chat-content{padding:25px 16px}
-  .composer-wrap{padding:10px 12px 14px}
-  .welcome h1{font-size:26px}
+
+  .sidebar.open{
+    left:0;
+  }
+
+  .menu-button{
+    display:block;
+  }
+
+  .topbar{
+    padding:0 15px;
+  }
+
+  .chat-content{
+    padding:25px 16px;
+  }
+
+  .composer-wrap{
+    padding:10px 12px 14px;
+  }
+
+  .welcome h1{
+    font-size:26px;
+  }
+
+  .message-body{
+    max-width:85%;
+  }
 }
+
 @media(max-width:400px){
-  .top-status{font-size:10px}
-  .admin-stats{grid-template-columns:1fr 1fr}
+  .top-status{
+    font-size:10px;
+  }
+
+  .admin-stats{
+    grid-template-columns:1fr 1fr;
+  }
 }
 </style>
 </head>
@@ -341,9 +563,11 @@ button{cursor:pointer}
     <div class="brand-name">OZKAR</div>
   </div>
 
-  <button class="new-chat" id="newChatButton">＋ Yangi suhbat</button>
+  <button class="new-chat" id="newChatButton">
+    ＋ Yangi suhbat
+  </button>
 
-  <div class="side-label">Suhbatlar</div>
+  <div class="side-label">Suhbatlar tarixi</div>
   <div class="history-list" id="historyList"></div>
 
   <div class="sidebar-bottom">
@@ -358,6 +582,7 @@ button{cursor:pointer}
       <button class="menu-button" id="menuButton">☰</button>
       <div class="top-title">OZKAR</div>
     </div>
+
     <div class="top-status">
       <span class="status-dot"></span>
       <span id="statusText">Tayyor</span>
@@ -366,22 +591,29 @@ button{cursor:pointer}
 
   <div class="chat-scroll" id="chatScroll">
     <div class="chat-content" id="chatContent">
+
       <div class="welcome" id="welcome">
         <div class="welcome-mark">O</div>
         <h1>OZKAR</h1>
         <p>Sizning aqlli yordamchingiz</p>
         <small>Istalgan tilda yozishingiz mumkin.</small>
       </div>
+
       <div id="messages"></div>
     </div>
   </div>
 
   <div class="composer-wrap">
     <div class="composer">
-      <textarea id="userInput" rows="1"
-        placeholder="OZKAR'ga xabar yozing..."></textarea>
+      <textarea
+        id="userInput"
+        rows="1"
+        placeholder="OZKAR'ga xabar yozing..."
+      ></textarea>
+
       <button id="sendButton" aria-label="Yuborish">↑</button>
     </div>
+
     <div class="disclaimer">
       OZKAR ba’zan xato qilishi mumkin. Muhim ma’lumotlarni tekshiring.
     </div>
@@ -391,22 +623,41 @@ button{cursor:pointer}
 
 <div class="overlay" id="overlay"></div>
 
-<!-- ADMIN LOGIN: Ctrl + Shift + A -->
+<!-- ADMIN LOGIN -->
 <section id="adminLoginBox">
   <h2 class="admin-title">OZKAR — Admin kirish</h2>
-  <input class="admin-input" id="adminPassword"
-    type="password" placeholder="Admin paroli">
-  <button class="admin-button" id="adminLoginButton">Kirish</button>
-  <button class="admin-secondary" id="cancelAdminLogin">Yopish</button>
+
+  <input
+    class="admin-input"
+    id="adminPassword"
+    type="password"
+    placeholder="Admin paroli"
+  >
+
+  <button class="admin-button" id="adminLoginButton">
+    Kirish
+  </button>
+
+  <button class="admin-secondary" id="cancelAdminLogin">
+    Yopish
+  </button>
+
   <p id="adminLoginMessage"></p>
 </section>
 
+<!-- ADMIN PANEL -->
 <section id="adminPanel">
   <div class="admin-heading">
     <h2 class="admin-title" style="margin:0">OZKAR ADMIN</h2>
+
     <div>
-      <button class="admin-secondary" id="adminLogout">Chiqish</button>
-      <button class="admin-secondary" id="closeAdmin">Yopish</button>
+      <button class="admin-secondary" id="adminLogout">
+        Chiqish
+      </button>
+
+      <button class="admin-secondary" id="closeAdmin">
+        Yopish
+      </button>
     </div>
   </div>
 
@@ -415,6 +666,7 @@ button{cursor:pointer}
       <p>Eski foydalanuvchilar</p>
       <strong id="totalUsers">0</strong>
     </div>
+
     <div class="stat-card">
       <p>Eski xabarlar</p>
       <strong id="totalMessages">0</strong>
@@ -430,6 +682,7 @@ button{cursor:pointer}
     <h3>Eski tizim yozishmalari</h3>
     <div id="messagesList" class="admin-list"></div>
   </div>
+
   <p id="adminMessage"></p>
 </section>
 
@@ -450,34 +703,148 @@ const statusText = $("statusText");
 let currentName = localStorage.getItem("ozkarai_name") || "";
 let history = [];
 let conversations = [];
+let activeConversationId = null;
 let sending = false;
-let adminToken = sessionStorage.getItem("ozkarai_admin_token") || "";
+let adminToken =
+  sessionStorage.getItem("ozkarai_admin_token") || "";
 
-const HISTORY_KEY = "ozkar_history_v1_" +
-  encodeURIComponent(currentName.toLowerCase());
-
-function getHistoryKey(){
-  return "ozkar_history_v1_" +
+/* TARIX KALITI */
+function getConversationsKey(){
+  return "ozkar_conversations_v1_" +
     encodeURIComponent(currentName.toLowerCase());
 }
 
-function loadHistory(){
+/* TARIXNI SAQLASH */
+function saveConversations(){
   try{
-    const saved = JSON.parse(localStorage.getItem(getHistoryKey()) || "[]");
-    return Array.isArray(saved) ? saved.slice(-40) : [];
+    localStorage.setItem(
+      getConversationsKey(),
+      JSON.stringify(conversations)
+    );
+  }catch(error){
+    console.error("Tarixni saqlashda xato:",error);
+  }
+}
+
+/* TARIXNI YUKLASH */
+function loadConversations(){
+  try{
+    const saved = JSON.parse(
+      localStorage.getItem(getConversationsKey()) || "[]"
+    );
+
+    return Array.isArray(saved) ? saved : [];
   }catch{
     return [];
   }
 }
 
-function saveHistory(){
-  try{
-    localStorage.setItem(getHistoryKey(),JSON.stringify(history.slice(-40)));
-  }catch(error){
-    console.error(error);
-  }
+/* YANGI SUHBAT */
+function createConversation(){
+  activeConversationId = Date.now().toString();
+  history = [];
+
+  renderChat();
+  updateHistoryList();
 }
 
+/* SUHBATNI SAQLASH */
+function saveCurrentConversation(){
+  if(!history.length) return;
+
+  let conversation = conversations.find(
+    c => c.id === activeConversationId
+  );
+
+  if(!conversation){
+    conversation = {
+      id: activeConversationId || Date.now().toString(),
+      title:
+        history.find(x => x.role === "user")?.text ||
+        "Yangi suhbat",
+      messages: [],
+      updatedAt: Date.now()
+    };
+
+    activeConversationId = conversation.id;
+    conversations.unshift(conversation);
+  }
+
+  conversation.messages = history.slice(-40);
+
+  conversation.title =
+    history.find(x => x.role === "user")?.text ||
+    "Yangi suhbat";
+
+  conversation.updatedAt = Date.now();
+
+  conversations.sort(
+    (a,b) => b.updatedAt - a.updatedAt
+  );
+
+  conversations = conversations.slice(0,50);
+
+  saveConversations();
+  updateHistoryList();
+}
+
+/* SUHBATNI OCHISH */
+function openConversation(id){
+  const conversation = conversations.find(
+    c => c.id === id
+  );
+
+  if(!conversation) return;
+
+  activeConversationId = id;
+  history = conversation.messages || [];
+
+  renderChat();
+  updateHistoryList();
+
+  $("sidebar").classList.remove("open");
+}
+
+/* TARIX RO'YXATI */
+function updateHistoryList(){
+  const list = $("historyList");
+  list.replaceChildren();
+
+  conversations.forEach(conversation => {
+    const entry = document.createElement("div");
+
+    entry.className = "history-entry";
+
+    if(conversation.id === activeConversationId){
+      entry.classList.add("active");
+    }
+
+    entry.textContent =
+      conversation.title || "Yangi suhbat";
+
+    entry.title =
+      conversation.title || "Yangi suhbat";
+
+    entry.addEventListener("click",()=>{
+      openConversation(conversation.id);
+    });
+
+    list.appendChild(entry);
+  });
+}
+
+/* YANGI CHAT TUGMASI */
+function startNewChat(){
+  createConversation();
+  input.focus();
+}
+
+$("newChatButton").addEventListener(
+  "click",
+  startNewChat
+);
+
+/* XABAR QO'SHISH */
 function addMessage(text,role,isError=false){
   welcome.style.display = "none";
 
@@ -486,19 +853,26 @@ function addMessage(text,role,isError=false){
 
   const avatar = document.createElement("div");
   avatar.className = "message-avatar";
-  avatar.textContent = role === "user" ? "S" : "O";
+
+  avatar.textContent =
+    role === "user" ? "S" : "O";
 
   const body = document.createElement("div");
-  body.className = "message-body" + (isError ? " error" : "");
+
+  body.className =
+    "message-body" + (isError ? " error" : "");
+
   body.textContent = text;
 
   row.append(avatar,body);
   messages.appendChild(row);
 
   chatScroll.scrollTop = chatScroll.scrollHeight;
+
   return body;
 }
 
+/* CHATNI CHIZISH */
 function renderChat(){
   messages.replaceChildren();
 
@@ -510,72 +884,112 @@ function renderChat(){
   welcome.style.display = "none";
 
   history.forEach(item=>{
-    addMessage(item.text,item.role === "user" ? "user" : "ai");
+    addMessage(
+      item.text,
+      item.role === "user" ? "user" : "ai"
+    );
   });
+
   chatScroll.scrollTop = chatScroll.scrollHeight;
 }
 
-function updateHistoryList(){
-  const list = $("historyList");
-  list.replaceChildren();
+/* ESKI TARIXNI KO'CHIRISH */
+function migrateOldHistory(){
+  if(conversations.length > 0) return;
 
-  if(history.length){
-    const firstUser = history.find(x=>x.role==="user");
-    if(firstUser){
-      const entry = document.createElement("div");
-      entry.className = "history-entry";
-      entry.textContent = firstUser.text;
-      entry.title = firstUser.text;
-      entry.addEventListener("click",()=>{
-        renderChat();
-        $("sidebar").classList.remove("open");
-      });
-      list.appendChild(entry);
+  const oldKeys = [
+    "ozkar_history_v1_" +
+      encodeURIComponent(currentName.toLowerCase()),
+
+    "ozkarai_history_v1_" +
+      encodeURIComponent(currentName.toLowerCase())
+  ];
+
+  for(const key of oldKeys){
+    try{
+      const oldHistory = JSON.parse(
+        localStorage.getItem(key) || "[]"
+      );
+
+      if(Array.isArray(oldHistory) && oldHistory.length){
+        conversations.push({
+          id: Date.now().toString(),
+          title:
+            oldHistory.find(x => x.role === "user")?.text ||
+            "Eski suhbat",
+          messages: oldHistory,
+          updatedAt: Date.now()
+        });
+
+        saveConversations();
+        break;
+      }
+    }catch(error){
+      console.error("Eski tarixni ko'chirishda xato:",error);
     }
   }
 }
 
-function startNewChat(){
-  history = [];
-  saveHistory();
-  renderChat();
-  updateHistoryList();
-  input.focus();
-}
-
-$("newChatButton").addEventListener("click",startNewChat);
-
+/* SAYTNI ISHGA TUSHIRISH */
 function initialize(){
   if(!currentName || currentName.trim().length < 2){
-    const name = prompt("OZKAR'ga xush kelibsiz! Ismingizni kiriting:");
+    const name = prompt(
+      "OZKAR'ga xush kelibsiz! Ismingizni kiriting:"
+    );
+
     if(!name || name.trim().length < 2){
       document.body.innerHTML =
         "<p style='color:white;padding:30px'>Saytdan foydalanish uchun sahifani qayta ochib, ismingizni kiriting.</p>";
       return;
     }
+
     currentName = name.trim();
-    localStorage.setItem("ozkarai_name",currentName);
+
+    localStorage.setItem(
+      "ozkarai_name",
+      currentName
+    );
   }
 
-  history = loadHistory();
-  renderChat();
-  updateHistoryList();
+  conversations = loadConversations();
+
+  migrateOldHistory();
+
+  // Sayt har ochilganda yangi chat
+  createConversation();
 }
 
 initialize();
 
-// XABAR YUBORISH
+/* XABAR YUBORISH */
 async function sendMessage(){
   const message = input.value.trim();
+
   if(!message || sending || !currentName) return;
 
   sending = true;
+
   input.value = "";
   input.style.height = "auto";
+
   sendButton.disabled = true;
 
+  // Foydalanuvchi xabari
   addMessage(message,"user");
-  const answerBox = addMessage("Javob tayyorlanmoqda...","ai");
+
+  history.push({
+    role:"user",
+    text:message
+  });
+
+  // Foydalanuvchi xabarini ham darhol saqlash
+  saveCurrentConversation();
+
+  const answerBox = addMessage(
+    "Javob tayyorlanmoqda...",
+    "ai"
+  );
+
   statusText.textContent = "OZKAR javob bermoqda...";
 
   const previousHistory = history.slice(-20);
@@ -583,41 +997,61 @@ async function sendMessage(){
   try{
     const response = await fetch(API_URL + "/chat",{
       method:"POST",
-      headers:{"Content-Type":"application/json"},
+      headers:{
+        "Content-Type":"application/json"
+      },
       body:JSON.stringify({
         message,
         name:currentName,
         language:"auto",
-        history:previousHistory
+        history:previousHistory.slice(0,-1)
       })
     });
 
     let data;
-    try{data=await response.json();}
-    catch{throw new Error("Serverdan noto‘g‘ri javob keldi.");}
+
+    try{
+      data = await response.json();
+    }catch{
+      throw new Error(
+        "Serverdan noto‘g‘ri javob keldi."
+      );
+    }
 
     if(!response.ok){
-      throw new Error(data.error || "Server xatosi: " + response.status);
+      throw new Error(
+        data.error || "Server xatosi: " + response.status
+      );
     }
-    if(!data.answer) throw new Error("AI javob qaytarmadi.");
+
+    if(!data.answer){
+      throw new Error("AI javob qaytarmadi.");
+    }
 
     answerBox.textContent = data.answer;
 
-    history.push(
-      {role:"user",text:message},
-      {role:"model",text:data.answer}
-    );
+    history.push({
+      role:"model",
+      text:data.answer
+    });
+
     history = history.slice(-40);
-    saveHistory();
-    updateHistoryList();
+
+    saveCurrentConversation();
 
     statusText.textContent = "Tayyor";
 
   }catch(error){
-    answerBox.textContent = "Xatolik: " + error.message;
+    answerBox.textContent =
+      "Xatolik: " + error.message;
+
     answerBox.classList.add("error");
-    statusText.textContent = "Ulanishda muammo";
+
+    statusText.textContent =
+      "Ulanishda muammo";
+
     console.error(error);
+
   }finally{
     sending = false;
     sendButton.disabled = false;
@@ -625,106 +1059,161 @@ async function sendMessage(){
   }
 }
 
-sendButton.addEventListener("click",sendMessage);
+sendButton.addEventListener(
+  "click",
+  sendMessage
+);
 
 input.addEventListener("keydown",event=>{
-  if(event.key==="Enter" && !event.shiftKey){
+  if(event.key === "Enter" && !event.shiftKey){
     event.preventDefault();
     sendMessage();
   }
 });
 
 input.addEventListener("input",()=>{
-  input.style.height="auto";
-  input.style.height=Math.min(input.scrollHeight,150)+"px";
+  input.style.height = "auto";
+
+  input.style.height =
+    Math.min(input.scrollHeight,150) + "px";
 });
 
-// MOBIL MENYU
+/* MOBIL MENYU */
 $("menuButton").addEventListener("click",()=>{
   $("sidebar").classList.toggle("open");
 });
+
+/* ADMIN OYNASI */
+function showAdminLogin(){
+  $("adminLoginMessage").textContent = "";
+  $("adminPassword").value = "";
+
+  $("adminLoginBox").style.display = "block";
+  $("overlay").style.display = "block";
+
+  $("adminPassword").focus();
+}
+
+function closeAdminWindows(){
+  $("adminLoginBox").style.display = "none";
+  $("adminPanel").style.display = "none";
+  $("overlay").style.display = "none";
+}
+
 $("overlay").addEventListener("click",()=>{
   $("sidebar").classList.remove("open");
   closeAdminWindows();
 });
 
-// ADMIN OYNASINI OCHISH
-function showAdminLogin(){
-  $("adminLoginMessage").textContent="";
-  $("adminPassword").value="";
-  $("adminLoginBox").style.display="block";
-  $("overlay").style.display="block";
-  $("adminPassword").focus();
-}
-
-function closeAdminWindows(){
-  $("adminLoginBox").style.display="none";
-  $("adminPanel").style.display="none";
-  $("overlay").style.display="none";
-}
-
-// ADMIN TUGMASI FAQAT MAXSUS KLAVIATURA BUYRUG'I ORQALI
+/* ADMIN: CTRL + SHIFT + A */
 document.addEventListener("keydown",event=>{
-  if(event.ctrlKey && event.shiftKey &&
-     event.key.toLowerCase()==="a"){
+  if(
+    event.ctrlKey &&
+    event.shiftKey &&
+    event.key.toLowerCase() === "a"
+  ){
     event.preventDefault();
     showAdminLogin();
   }
-  if(event.key==="Escape") closeAdminWindows();
+
+  if(event.key === "Escape"){
+    closeAdminWindows();
+  }
 });
 
-// ADMIN LOGIN
-$("adminLoginButton").addEventListener("click",async()=>{
-  const password=$("adminPassword").value;
-  if(!password){
-    $("adminLoginMessage").textContent="Parolni kiriting.";
-    return;
-  }
+/* ADMIN LOGIN */
+$("adminLoginButton").addEventListener(
+  "click",
+  async()=>{
+    const password = $("adminPassword").value;
 
-  $("adminLoginButton").disabled=true;
-  $("adminLoginMessage").textContent="Tekshirilmoqda...";
-
-  try{
-    const response=await fetch(API_URL+"/admin/login",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({password})
-    });
-    const result=await response.json();
-
-    if(!response.ok || !result.token){
-      throw new Error(result.error || "Parol noto‘g‘ri.");
+    if(!password){
+      $("adminLoginMessage").textContent =
+        "Parolni kiriting.";
+      return;
     }
 
-    adminToken=result.token;
-    sessionStorage.setItem("ozkarai_admin_token",adminToken);
-    $("adminPassword").value="";
-    $("adminLoginBox").style.display="none";
+    $("adminLoginButton").disabled = true;
 
-    await loadAdminData();
+    $("adminLoginMessage").textContent =
+      "Tekshirilmoqda...";
 
-  }catch(error){
-    $("adminLoginMessage").textContent=error.message;
-  }finally{
-    $("adminLoginButton").disabled=false;
+    try{
+      const response = await fetch(
+        API_URL + "/admin/login",
+        {
+          method:"POST",
+          headers:{
+            "Content-Type":"application/json"
+          },
+          body:JSON.stringify({password})
+        }
+      );
+
+      const result = await response.json();
+
+      if(!response.ok || !result.token){
+        throw new Error(
+          result.error || "Parol noto‘g‘ri."
+        );
+      }
+
+      adminToken = result.token;
+
+      sessionStorage.setItem(
+        "ozkarai_admin_token",
+        adminToken
+      );
+
+      $("adminPassword").value = "";
+
+      $("adminLoginBox").style.display = "none";
+
+      await loadAdminData();
+
+    }catch(error){
+      $("adminLoginMessage").textContent =
+        error.message;
+
+    }finally{
+      $("adminLoginButton").disabled = false;
+    }
   }
-});
+);
 
-$("adminPassword").addEventListener("keydown",event=>{
-  if(event.key==="Enter") $("adminLoginButton").click();
-});
-$("cancelAdminLogin").addEventListener("click",closeAdminWindows);
-$("closeAdmin").addEventListener("click",closeAdminWindows);
+$("adminPassword").addEventListener(
+  "keydown",
+  event=>{
+    if(event.key === "Enter"){
+      $("adminLoginButton").click();
+    }
+  }
+);
 
-// ADMIN MA'LUMOTLARI
+$("cancelAdminLogin").addEventListener(
+  "click",
+  closeAdminWindows
+);
+
+$("closeAdmin").addEventListener(
+  "click",
+  closeAdminWindows
+);
+
+/* ADMIN MA'LUMOTLARI */
 function adminItem(container,lines){
-  const item=document.createElement("div");
-  item.className="admin-item";
+  const item = document.createElement("div");
+  item.className = "admin-item";
 
   lines.forEach(line=>{
-    const p=document.createElement("p");
-    p.textContent=line.text;
-    if(line.className) p.className=line.className;
+    const p = document.createElement("p");
+
+    p.textContent = line.text;
+
+    if(line.className){
+      p.className = line.className;
+    }
+
     item.appendChild(p);
   });
 
@@ -732,74 +1221,129 @@ function adminItem(container,lines){
 }
 
 async function loadAdminData(){
-  const usersList=$("usersList");
-  const messagesList=$("messagesList");
-  const message=$("adminMessage");
+  const usersList = $("usersList");
+  const messagesList = $("messagesList");
+  const message = $("adminMessage");
 
   usersList.replaceChildren();
   messagesList.replaceChildren();
-  message.textContent="Ma’lumotlar yuklanmoqda...";
+
+  message.textContent =
+    "Ma’lumotlar yuklanmoqda...";
 
   try{
-    const response=await fetch(API_URL+"/admin/data",{
-      headers:{"Authorization":"Bearer "+adminToken}
-    });
-    const result=await response.json();
+    const response = await fetch(
+      API_URL + "/admin/data",
+      {
+        headers:{
+          "Authorization":"Bearer " + adminToken
+        }
+      }
+    );
 
-    if(response.status===401 || response.status===403){
-      adminToken="";
-      sessionStorage.removeItem("ozkarai_admin_token");
-      throw new Error("Admin sessiyasi tugagan. Qayta kiring.");
+    const result = await response.json();
+
+    if(
+      response.status === 401 ||
+      response.status === 403
+    ){
+      adminToken = "";
+
+      sessionStorage.removeItem(
+        "ozkarai_admin_token"
+      );
+
+      throw new Error(
+        "Admin sessiyasi tugagan. Qayta kiring."
+      );
     }
-    if(!response.ok) throw new Error(result.error || "Ma’lumotlarni olishda xato.");
 
-    const users=result.users || [];
-    const msgs=result.messages || [];
+    if(!response.ok){
+      throw new Error(
+        result.error || "Ma’lumotlarni olishda xato."
+      );
+    }
 
-    $("totalUsers").textContent=result.statistics?.totalUsers ?? users.length;
-    $("totalMessages").textContent=result.statistics?.totalMessages ?? msgs.length;
+    const users = result.users || [];
+    const msgs = result.messages || [];
+
+    $("totalUsers").textContent =
+      result.statistics?.totalUsers ?? users.length;
+
+    $("totalMessages").textContent =
+      result.statistics?.totalMessages ?? msgs.length;
 
     if(!users.length){
-      usersList.textContent="Eski tizimda foydalanuvchilar topilmadi.";
+      usersList.textContent =
+        "Eski tizimda foydalanuvchilar topilmadi.";
     }else{
       users.forEach(user=>{
         adminItem(usersList,[
-          {text:user.email || "Email mavjud emas"},
-          {text:"ID: "+(user.id || ""),className:"muted"},
-          {text:"Ro‘yxatdan o‘tgan: "+(user.created_at || "Noma’lum"),className:"muted"}
+          {
+            text:user.email || "Email mavjud emas"
+          },
+          {
+            text:"ID: " + (user.id || ""),
+            className:"muted"
+          },
+          {
+            text:"Ro‘yxatdan o‘tgan: " +
+              (user.created_at || "Noma’lum"),
+            className:"muted"
+          }
         ]);
       });
     }
 
     if(!msgs.length){
-      messagesList.textContent="Eski tizimda xabarlar topilmadi.";
+      messagesList.textContent =
+        "Eski tizimda xabarlar topilmadi.";
     }else{
       msgs.forEach(item=>{
         adminItem(messagesList,[
-          {text:item.role==="user"?"Foydalanuvchi":"OZKAR",className:"role"},
-          {text:item.content || ""},
-          {text:item.created_at || "",className:"muted"}
+          {
+            text:
+              item.role === "user"
+                ? "Foydalanuvchi"
+                : "OZKAR",
+            className:"role"
+          },
+          {
+            text:item.content || ""
+          },
+          {
+            text:item.created_at || "",
+            className:"muted"
+          }
         ]);
       });
     }
 
-    $("adminPanel").style.display="block";
-    $("overlay").style.display="block";
-    message.textContent="Eski tizim ma’lumotlari yuklandi.";
+    $("adminPanel").style.display = "block";
+    $("overlay").style.display = "block";
+
+    message.textContent =
+      "Eski tizim ma’lumotlari yuklandi.";
 
   }catch(error){
-    message.textContent=error.message;
-    $("adminPanel").style.display="block";
-    $("overlay").style.display="block";
+    message.textContent = error.message;
+
+    $("adminPanel").style.display = "block";
+    $("overlay").style.display = "block";
   }
 }
 
-// ADMIN SESSIYASIDAN CHIQISH
+/* ADMIN SESSIYASIDAN CHIQISH */
 $("adminLogout").addEventListener("click",()=>{
-  adminToken="";
-  sessionStorage.removeItem("ozkarai_admin_token");
+  adminToken = "";
+
+  sessionStorage.removeItem(
+    "ozkarai_admin_token"
+  );
+
   closeAdminWindows();
 });
 </script>
+
 </body>
 </html>
