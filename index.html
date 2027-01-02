@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -5,10 +6,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d0b">
 
-<!-- GOOGLE SEARCH CONSOLE -->
-<meta name="google-site-verification" content="N8Sa-N4Rh6_37fiC_skhaz1soUHNBVdzUMsbFRwxWaY" />
+<title>OZKAR — Shaxsiy AI yordamchingiz</title>
 
-<title>OZKAR — Intelligent Assistant</title>
+<meta name="description" content="OZKAR — sizning shaxsiy sun’iy intellekt yordamchingiz. Savollaringizga javob oling, bilim oling va turli tillarda suhbatlashing.">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="googlebot" content="index, follow">
+<meta name="author" content="Karimov Ozodbek">
+<meta name="application-name" content="OZKAR">
+<meta name="apple-mobile-web-app-title" content="OZKAR">
+
+<link rel="canonical" href="https://ozkar.vercel.app/">
+
+<!-- GOOGLE SEARCH CONSOLE -->
+<meta name="google-site-verification" content="N8Sa-N4Rh6_37fiC_skhaz1soUHNBVdzUMsbFRwxWaY">
+
+<!-- OPEN GRAPH -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:site_name" content="OZKAR">
+<meta property="og:title" content="OZKAR — Shaxsiy AI yordamchingiz">
+<meta property="og:description" content="OZKAR — sizning shaxsiy sun’iy intellekt yordamchingiz. Istalgan tilda suhbatlashing va savollaringizga javob oling.">
+<meta property="og:url" content="https://ozkar.vercel.app/">
+
+<!-- TWITTER -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OZKAR — Shaxsiy AI yordamchingiz">
+<meta name="twitter:description" content="Sizning shaxsiy sun’iy intellekt yordamchingiz. OZKAR bilan bilim oling va fikrlaringizni rivojlantiring.">
+
+<!-- FAVICON -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23064e3b'/%3E%3Ctext x='50' y='69' font-size='65' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'%3EO%3C/text%3E%3C/svg%3E">
+
+<!-- GOOGLE STRUCTURED DATA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "OZKAR",
+  "alternateName": "OZKAR — Shaxsiy AI yordamchingiz",
+  "url": "https://ozkar.vercel.app/",
+  "inLanguage": "uz",
+  "description": "OZKAR — shaxsiy sun’iy intellekt yordamchisi. Foydalanuvchilarga savollariga javob olish va turli tillarda suhbatlashish imkonini beradi."
+}
+</script>
 
 <style>
 :root {
@@ -603,7 +643,7 @@ button{cursor:pointer}
 
   <div class="sidebar-bottom">
     <strong>OZKAR</strong><br>
-    Intelligent Assistant
+    Shaxsiy AI yordamchingiz
 
     <div class="author-credit">
       <span>Platforma muallifi</span>
@@ -1190,7 +1230,6 @@ async function startApplication(){
   try{
     await loadCloudChats();
 
-    // Sayt ochilganda yangi bo‘sh suhbat ochiladi.
     createConversation();
 
     statusText.textContent = "Tayyor";
